@@ -7,13 +7,13 @@
   <meta name="description" content="Maxim Sitov — Product Designer with 10+ years of experience designing complex digital products." />
   <link rel="icon" href="data:," />
   <title>Maxim Sitov — Product Designer</title>
-  <script src="./theme.js?v=20261201"></script>
+  <script src="./theme.js?v=20261201-review"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./tokens.css?v=20261201" />
-  <link rel="stylesheet" href="./styles.css?v=20261201" />
-  <script src="./script.js?v=20261201" defer></script>
+  <link rel="stylesheet" href="./tokens.css?v=20261201-review" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-review" />
+  <script src="./script.js?v=20261201-review" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
@@ -21,6 +21,10 @@
     <header class="site-header" id="top">
       <div class="site-header__social" id="social-links" aria-label="Social links"></div>
       <a class="mobile-logo" href="mailto:sitov.maxim@gmail.com">sitov.maxim@gmail.com</a>
+      <div class="theme-switch theme-switch--mobile-menu" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false"><img src="./assets/figma/moon.svg" width="20" height="20" alt="" /></button>
+        <button type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="true"><img src="./assets/figma/sun.svg" width="20" height="20" alt="" /></button>
+      </div>
       <nav class="site-header__nav" aria-label="Primary navigation">
         <a class="nav-link" data-cv data-i18n="navCv" href="./assets/CV-EN.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf">CV</a>
         <a class="nav-link" href="#about" data-i18n="navAbout">About</a>
@@ -34,7 +38,7 @@
         <button class="lang-toggle lang-toggle--mobile" type="button" id="lang-toggle-mobile" aria-label="Switch to Russian">EN</button>
         <button class="theme-toggle-mobile" type="button" data-theme-toggle aria-label="Dark theme"><img src="./assets/figma/moon.svg" width="20" height="20" alt="" /></button>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
-          <img class="menu-icon" src="./assets/menu.svg" width="26" height="18" alt="" /><img class="close-icon" src="./assets/close.svg" width="48" height="48" alt="" />
+          <img class="menu-icon" src="./assets/menu.svg" width="26" height="18" alt="" /><img class="close-icon" src="./assets/figma/close-menu.svg" width="48" height="48" alt="" />
         </button>
       </div>
     </header>
@@ -42,9 +46,9 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
       <div class="mobile-nav__content">
         <div class="mobile-nav__primary">
-          <a href="#work"><span class="menu-hint" data-i18n="menuProjects">8 projects</span><span data-i18n="navWork">Selected Work</span></a>
-          <a href="#experience"><span class="menu-hint" data-i18n="menuYears">10+ years</span><span data-i18n="navExperience">Experience</span></a>
-          <a data-cv href="./assets/CV-EN.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf"><span class="menu-hint">PDF</span><span data-i18n="navCv">CV</span></a>
+          <a href="#work"><span data-i18n="navWork">Selected Work</span><span class="menu-hint" data-i18n="menuProjects">8 projects</span></a>
+          <a href="#experience"><span data-i18n="navExperience">Experience</span><span class="menu-hint" data-i18n="menuYears">10+ years</span></a>
+          <a href="#about"><span data-i18n="menuAbout">About me</span><span class="menu-hint" data-i18n="menuAboutHint">A little more</span></a>
         </div>
         <div class="mobile-nav__social" id="mobile-social-links"></div>
         <div class="mobile-nav__contact"><p class="menu-hint" data-i18n="letsTalk">Let's talk.</p><div id="mobile-contact-links"></div></div>

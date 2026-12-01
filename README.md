@@ -47,7 +47,7 @@ For any future case page, include the same `theme.js` before `tokens.css` and `s
 - New desktop case covers are blank in Figma. Existing original project covers are retained inside the new 823 × 532 strip; mobile uses the existing 348 × 458 crops. No substitute artwork was generated.
 - The mobile placeholder count says 6; the existing site contains 8 real projects. All 8 and their accurate count are retained.
 - Case URLs are not supplied. A “Read Case Study” link appears when a project's `href` is provided. No dead case-study buttons were added. The existing Medium link remains visible.
-- The mobile Figma header has no theme control. A compact control using the original moon/sun icons makes both themes accessible on mobile.
+- The closed mobile header includes a compact theme control; the open menu uses the Figma moon/sun pair, navigation order and original arrow/close assets. The two review links target the owner’s received LinkedIn Recommendations.
 - Footer credit follows the desktop design, with the actual update date. Mobile also includes the footer.
 - At narrow intermediate widths CTA links can wrap to preserve readable text and touch targets.
 

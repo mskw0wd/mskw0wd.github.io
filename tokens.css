@@ -17,6 +17,7 @@
   --color-border-divider: #e3e3e3;
   --color-icon-primary: #0e0e0e;
   --color-icon-muted: #b5b5b5;
+  --color-icon-moon: var(--color-text-inactive);
   --font-family: 'Geist', sans-serif;
   --font-heading-hero: 500 1.875rem/1.2 var(--font-family);
   --font-heading-h2: 500 2.375rem/1.24 var(--font-family);
@@ -38,6 +39,7 @@
 }
 /* Figma currently defines Light only. Dark extends the same semantic roles. */
 :root[data-theme="dark"] {
+  --color-icon-moon: #fcfcfc;
   --color-background-page: #141414;
   --color-text-primary: #f2f2f2;
   --color-text-secondary: #b0b0b0;

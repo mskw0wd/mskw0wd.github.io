@@ -11,8 +11,8 @@ const SETTINGS = {
     Telegram: 'https://t.me/mskw0w'
   },
   reviewLinks: {
-    irina: '',
-    anton: ''
+    irina: 'https://www.linkedin.com/in/mskw0w/details/recommendations/?detailScreenTabIndex=0',
+    anton: 'https://www.linkedin.com/in/mskw0w/details/recommendations/?detailScreenTabIndex=0'
   }
 };
 
@@ -531,8 +531,13 @@ function renderReviews() {
     avatar.className = 'review-item__avatar';
     const name = document.createElement('h3');
     name.className = 'review-item__name';
-    name.textContent = review.name;
-    const nameArrow=figmaIcon('arrow-linkedin');nameArrow.className='review-name-arrow';name.append(nameArrow);
+    const nameLink = document.createElement('a');
+    nameLink.className = 'review-item__name-link';
+    nameLink.href = SETTINGS.reviewLinks[review.id];
+    nameLink.target = '_blank'; nameLink.rel = 'noopener noreferrer';
+    nameLink.textContent = review.name;
+    const nameArrow=figmaIcon('arrow-linkedin');nameArrow.className='review-name-arrow';nameLink.append(nameArrow);
+    name.append(nameLink);
     const position = document.createElement('p');
     position.className = 'review-item__position';
     position.textContent = review.position;
@@ -567,7 +572,7 @@ function renderSocialLinks() {
     const el=document.createElement(url?'a':'span');el.textContent=label;
     if(url){el.href=url;if(!url.startsWith('mailto:')){el.target='_blank';el.rel='noopener noreferrer';}}
     else el.className='nav-link--pending';
-    if(mobile){el.classList.add('menu-external');const img=document.createElement('img');img.src='./assets/external.svg';img.width=24;img.height=24;img.alt='';el.append(img);}
+    if(mobile){el.classList.add('menu-external');const img=document.createElement('img');img.src='./assets/figma/arrow-menu.svg';img.width=24;img.height=24;img.alt='';el.append(img);}
     return el;
   }
   for(const [label,url] of Object.entries(SETTINGS.socials)){
