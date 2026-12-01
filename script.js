@@ -132,13 +132,26 @@ const PROJECTS = [
   }
 ];
 
+// Set local src/full paths when the four original photographs are ready.
+// Empty Figma containers remain decorative and do not open an empty Lightbox.
+const HERO_PHOTOS = [
+  { src: '', alt: { en: 'Photo 1', ru: 'Фото 1' } },
+  { src: '', alt: { en: 'Photo 2', ru: 'Фото 2' } },
+  { src: '', alt: { en: 'Photo 3', ru: 'Фото 3' } },
+  { src: '', alt: { en: 'Photo 4', ru: 'Фото 4' } }
+];
+
 const COPY = {
   en: {
     skipLink: 'Skip to content',
     menuProjects:'8 projects', menuYears:'10+ years', menuAboutHint:'A little more', menuAbout:'About me', letsTalk:"Let's talk.", expandText:'Show more', collapseText:'Show less',
     navCv: 'CV', navWork: 'Selected Work', navExperience: 'Experience', navAbout: 'About',
-    heroTitle: "I'm Maxim Sitov.\nI design how complex\ndigital products work, look, and feel.",
-    heroSubtitle: 'Product Designer with 10+ years of experience\nacross enterprise platforms, AI tools, and mobile apps.\nFrom product logic and user flows to the smallest UI details.',
+    heroTitle: "Hey there, I'm Max",
+    heroSubtitle: "I've spent the last 10+ years designing digital products,\nfrom mobile apps and AI tools to complex enterprise platforms.\nYou can explore some of my favourite projects below.",
+    heroBackground: 'Along the way, I\'ve worked on projects for Disney and UNICEF, designed products across entertainment, technology and enterprise software at <a href="https://icvr.io/" target="_blank" rel="noopener noreferrer">ICVR</a>, and explored AI and fintech at <a href="https://coinask.ai/" target="_blank" rel="noopener noreferrer">Coinask</a>.',
+    heroCurrent: 'I\'m currently designing a secure, collaborative<br class="desktop-break"> note-taking app at <a href="https://fixnote.space/" target="_blank" rel="noopener noreferrer">FixNote</a>. I care as much about how things<br class="desktop-break"> work as how they look.',
+    heroTelegram: "Let's talk on Telegram", heroEmail: 'or email me', heroAvailability: 'Open to full-time roles and select freelance work',
+    footerCredit: 'Designed and built by me', footerUpdated: 'Last updated 1 Dec 2026',
     tags: ['AI Interfaces', 'Fintech & Crypto', 'Enterprise Tools', 'Complex Workflows', 'Data Visualization', 'Design Systems', 'Interaction Design'],
     workTitle: 'Selected Work',
     workSubtitle: 'Shipped products, early concepts,\nand design explorations across different industries.',
@@ -207,8 +220,12 @@ const COPY = {
     skipLink: 'Перейти к содержимому',
     menuProjects:'8 проектов', menuYears:'10+ лет', menuAboutHint:'Чуть больше', menuAbout:'Обо мне', letsTalk:'Давай обсудим.', expandText:'Подробнее', collapseText:'Свернуть',
     navCv: 'Резюме', navWork: 'Проекты', navExperience: 'Опыт', navAbout: 'Обо мне',
-    heroTitle: 'Я Максим Ситов.\nПроектирую логику, интерфейсы\nи взаимодействие в сложных цифровых продуктах.',
-    heroSubtitle: 'Продуктовый дизайнер с опытом более 10 лет.\nРаботаю над корпоративными платформами, AI-инструментами\nи мобильными приложениями — от сценариев до деталей интерфейса.',
+    heroTitle: 'Привет, я Макс',
+    heroSubtitle: 'Больше 10 лет я проектирую цифровые продукты: от мобильных приложений и AI-инструментов до сложных корпоративных платформ. Ниже — несколько моих любимых проектов.',
+    heroBackground: 'За это время я работал над проектами для Disney и UNICEF, проектировал продукты для индустрии развлечений, технологий и корпоративного ПО в <a href="https://icvr.io/" target="_blank" rel="noopener noreferrer">ICVR</a> и исследовал AI и финтех в <a href="https://coinask.ai/" target="_blank" rel="noopener noreferrer">Coinask</a>.',
+    heroCurrent: 'Сейчас я проектирую безопасное приложение для совместной работы с заметками в <a href="https://fixnote.space/" target="_blank" rel="noopener noreferrer">FixNote</a>. Для меня одинаково важно, как продукт работает и как он выглядит.',
+    heroTelegram: 'Написать в Telegram', heroEmail: 'или на почту', heroAvailability: 'Открыт к работе в команде и отдельным фриланс-проектам',
+    footerCredit: 'Дизайн и разработка — мои', footerUpdated: 'Обновлено 1 дек. 2026',
     tags: ['AI-интерфейсы', 'Финтех и крипто', 'Корпоративные инструменты', 'Сложные сценарии', 'Визуализация данных', 'Дизайн-системы', 'Дизайн взаимодействия'],
     workTitle: 'Избранные проекты',
     workSubtitle: 'Реализованные продукты, ранние концепции\nи дизайн-исследования из разных индустрий.',
@@ -284,16 +301,123 @@ let showAll = false;
 let activeIndex = 1;
 const text = (value) => document.createTextNode(value);
 
+function figmaIcon(name) {
+  const icon = document.createElement('img');
+  icon.src = `./assets/figma/${name}.svg`;
+  icon.width = 16; icon.height = 16; icon.alt = '';
+  return icon;
+}
+
+function renderHeroPhotos() {
+  $('#hero-extra-photos').replaceChildren(...HERO_PHOTOS.map((photo, index) => {
+    const tile = document.createElement(photo.src ? 'button' : 'div');
+    tile.className = `hero-photo hero-photo--extra hero-photo--${index + 1}${photo.src ? '' : ' hero-photo--placeholder'}`;
+    tile.style.setProperty('--photo-index', index + 1);
+    if (photo.src) {
+      tile.type = 'button';
+      tile.dataset.photoIndex = index;
+      tile.setAttribute('aria-haspopup', 'dialog');
+      tile.setAttribute('aria-label', (locale === 'ru' ? 'Открыть: ' : 'Open: ') + photo.alt[locale]);
+      const img = document.createElement('img');
+      img.src = photo.src; img.alt = ''; img.width = 124; img.height = 124;
+      tile.append(img);
+    } else tile.setAttribute('aria-hidden', 'true');
+    return tile;
+  }));
+}
+
+function setupHeroPhotos() {
+  const group = $('#hero-photos');
+  const dialog = $('#photo-lightbox');
+  let photoIndex = 0;
+  let opener = null;
+  let firstTouch = false;
+  function expand(value) { group.classList.toggle('is-expanded', value); }
+  function sizePhotos() {
+    const size = Math.min(124, (group.clientWidth - 48) / 5);
+    group.style.setProperty('--photo-step', `${size + 12}px`);
+    group.style.setProperty('--photo-scale', size / 124);
+  }
+  new ResizeObserver(sizePhotos).observe(group);
+  sizePhotos();
+  group.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') expand(true); });
+  group.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && !group.contains(document.activeElement)) expand(false);
+  });
+  group.addEventListener('focusin', () => expand(true));
+  group.addEventListener('focusout', event => {
+    if (!group.contains(event.relatedTarget) && !group.matches(':hover')) expand(false);
+  });
+  group.addEventListener('pointerdown', event => {
+    firstTouch = event.pointerType !== 'mouse' && !group.classList.contains('is-expanded');
+    if (firstTouch) {
+      expand(true);
+      // Avoid focusing/opening the tile during the initial touch.
+      event.preventDefault();
+    }
+  });
+  group.addEventListener('pointercancel', () => { firstTouch = false; });
+  group.addEventListener('click', event => {
+    if (firstTouch) { firstTouch = false; return; }
+    expand(true);
+    const tile = event.target.closest('[data-photo-index]');
+    if (!tile) return;
+    photoIndex = Number(tile.dataset.photoIndex);
+    opener = tile;
+    showPhoto();
+    document.body.style.paddingRight = `${window.innerWidth - document.documentElement.clientWidth}px`;
+    dialog.showModal();
+    $('#lightbox-close').focus({ preventScroll: true });
+  });
+  group.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { expand(false); group.blur(); }
+    if (event.target === group && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault(); expand(true);
+      group.querySelector('button')?.focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!group.contains(event.target) && !dialog.open) expand(false);
+  });
+  function showPhoto() {
+    const photo = HERO_PHOTOS[photoIndex];
+    if (!photo?.src) return;
+    const available = HERO_PHOTOS.filter(item => item.src);
+    $('#lightbox-image').src = photo.full || photo.src;
+    $('#lightbox-image').alt = photo.alt[locale];
+    $('#lightbox-caption').textContent = photo.alt[locale];
+    $('#lightbox-counter').textContent = `${available.indexOf(photo) + 1} / ${available.length}`;
+    $('#lightbox-prev').hidden = $('#lightbox-next').hidden = available.length < 2;
+  }
+  function movePhoto(direction) {
+    const available = HERO_PHOTOS.map((photo, index) => photo.src ? index : -1).filter(index => index >= 0);
+    photoIndex = available[(available.indexOf(photoIndex) + direction + available.length) % available.length];
+    showPhoto();
+  }
+  $('#lightbox-prev').addEventListener('click', () => movePhoto(-1));
+  $('#lightbox-next').addEventListener('click', () => movePhoto(1));
+  $('#lightbox-close').addEventListener('click', () => dialog.close());
+  let backdropPress = false;
+  dialog.addEventListener('pointerdown', event => { backdropPress = event.target === dialog; });
+  dialog.addEventListener('click', event => { if (backdropPress && event.target === dialog) dialog.close(); });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault(); movePhoto(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  dialog.addEventListener('close', () => {
+    document.body.style.paddingRight = '';
+    $('#lightbox-image').removeAttribute('src');
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  });
+}
+
 function projectCard(project) {
-  const tag = project.href ? 'a' : 'article';
-  const outer = document.createElement(tag);
+  const outer = document.createElement('article');
   outer.className = `project-card project-card--${project.id}`;
   outer.style.setProperty("--cover-ratio", project.ratio);
-  if (project.href) {
-    outer.href = project.href;
-    outer.setAttribute('aria-label', project.name[locale]);
-  }
-  const cover = document.createElement('div');
+  const cover = document.createElement(project.href ? 'a' : 'div');
+  if (project.href) { cover.href = project.href; cover.setAttribute('aria-label', project.name[locale]); }
   cover.className = 'project-card__image';
   if (project.image) {
     const picture = document.createElement('picture');
@@ -318,23 +442,23 @@ function projectCard(project) {
   const type = document.createElement('span');
   type.className = 'project-card__type';
   type.textContent = project.type[locale];
-  meta.append(name);
-  if (project.id === 'juicybet') {
+  const info = document.createElement('div');
+  info.className = 'project-card__info';
+  info.append(name, type);
+  meta.append(info);
+  if (project.href || project.id === 'juicybet') {
     const article = document.createElement('a');
-    article.className = 'project-card__article';
-    article.href = 'https://medium.com/@cryptoblogh2/juicybet-azuro-ecosystem-%D0%BE%D0%B1%D0%B7%D0%BE%D1%80-4-3f84a60ff603';
-    article.textContent = locale === 'en' ? 'Read on Medium' : 'Читать на Medium';
-    article.target = '_blank';
-    article.rel = 'noopener noreferrer';
+    article.className = 'project-card__link';
+    article.href = project.href || 'https://medium.com/@cryptoblogh2/juicybet-azuro-ecosystem-%D0%BE%D0%B1%D0%B7%D0%BE%D1%80-4-3f84a60ff603';
+    article.textContent = project.href ? (locale === 'en' ? 'Read Case Study' : 'Читать кейс') : (locale === 'en' ? 'Read on Medium' : 'Читать на Medium');
+    if (/^https?:/.test(article.href)) { article.target = '_blank'; article.rel = 'noopener noreferrer'; }
+    article.append(figmaIcon('arrow-case'));
     meta.append(article);
   }
-  meta.append(type);
   outer.append(cover,meta);
   return outer;
 }
 function renderProjects() {
-  const desktop = $('#desktop-projects');
-  desktop.replaceChildren(...PROJECTS.map(projectCard));
   const initialSlide=activeIndex;
   $('#work-carousel').replaceChildren(...PROJECTS.map(projectCard));
   requestAnimationFrame(()=>goToSlide(initialSlide, false));
@@ -363,8 +487,9 @@ function renderExperience() {
       roleEl.textContent = role;
       const dateEl = document.createElement('span');
       dateEl.className = 'experience-item__date';
-      dateEl.textContent = '·  ' + date;
-      row.append(roleEl,dateEl);
+      dateEl.textContent = date;
+      const separator = figmaIcon('dot'); separator.width = 2; separator.height = 2; separator.className = 'experience-item__dot';
+      row.append(roleEl,separator,dateEl);
       roles.appendChild(row);
     });
     intro.append(company,roles);
@@ -407,14 +532,15 @@ function renderReviews() {
     const name = document.createElement('h3');
     name.className = 'review-item__name';
     name.textContent = review.name;
-    const nameArrow=document.createElement('span');nameArrow.className='review-name-arrow';nameArrow.textContent='↗';nameArrow.setAttribute('aria-hidden','true');name.append(nameArrow);
+    const nameArrow=figmaIcon('arrow-linkedin');nameArrow.className='review-name-arrow';name.append(nameArrow);
     const position = document.createElement('p');
     position.className = 'review-item__position';
     position.textContent = review.position;
     profile.append(avatar,name,position);
     const linkedIn = SETTINGS.reviewLinks[review.id];
     const link = document.createElement(linkedIn ? 'a' : 'span');
-    link.textContent = 'LinkedIn ↗';
+    link.textContent = 'LinkedIn';
+    link.append(figmaIcon('arrow-linkedin'));
     link.className = 'review-item__linkedin' + (linkedIn ? '' : ' review-item__linkedin--pending');
     if (linkedIn) { link.href = linkedIn; link.target = '_blank'; link.rel = 'noopener noreferrer'; }
     profile.appendChild(link);
@@ -454,7 +580,7 @@ function renderSocialLinks() {
 function updateViewAll() {
   const copy = COPY[locale];
   const all = $('#mobile-all-projects');
-  const region = $('.work__mobile');
+  const region = $('.work__gallery');
   all.hidden = !showAll;
   region.classList.toggle('is-expanded', showAll);
   $('#work-carousel').hidden = showAll;
@@ -503,8 +629,14 @@ function applyLanguage(nextLocale) {
   }
   $('#hero-title').textContent=copy.heroTitle;
   $('#hero-subtitle').textContent=copy.heroSubtitle;
-  const tags=$('#expertise-tags');
-  tags.replaceChildren(...copy.tags.map(tag=>{const li=document.createElement('li'); li.textContent=tag; return li;}));
+  $('#hero-background').innerHTML=copy.heroBackground;
+  $('#hero-current').innerHTML=copy.heroCurrent;
+  renderHeroPhotos();
+  const ru=locale==='ru';
+  $('#hero-photos').setAttribute('aria-label',ru?'Фотографии Максима. Нажмите, чтобы раскрыть.':'Photos of Max. Press to expand.');
+  $('#lightbox-close').setAttribute('aria-label',ru?'Закрыть фото':'Close photo');
+  $('#lightbox-prev').setAttribute('aria-label',ru?'Предыдущее фото':'Previous photo');
+  $('#lightbox-next').setAttribute('aria-label',ru?'Следующее фото':'Next photo');
   for(const btn of [$('#lang-toggle'),$('#lang-toggle-mobile')]) {
     btn.textContent=locale.toUpperCase();
     btn.setAttribute('aria-label',locale==='en'?'Switch to Russian':'Переключить на английский');
@@ -515,12 +647,14 @@ function applyLanguage(nextLocale) {
   $('#carousel-prev').setAttribute('aria-label',copy.prevProject);
   $('#carousel-next').setAttribute('aria-label',copy.nextProject);
   renderProjects();renderExperience();renderReviews();updateViewAll();
+  document.dispatchEvent(new Event('languagechange'));
   try { localStorage.setItem('portfolio-lang',locale); } catch(e) {}
   try { const u=new URL(location.href);u.searchParams.set('lang',locale);history.replaceState(null,'',u); } catch(e) {}
 }
 function setup() {
   $('#year').textContent=String(new Date().getFullYear());
   renderSocialLinks();
+  setupHeroPhotos();
   $('#lang-toggle').addEventListener('click',()=>applyLanguage(locale==='en'?'ru':'en'));
   $('#lang-toggle-mobile').addEventListener('click',()=>applyLanguage(locale==='en'?'ru':'en'));
   $('#view-all').addEventListener('click',()=>{showAll=!showAll;updateViewAll();});

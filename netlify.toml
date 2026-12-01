@@ -1,0 +1,17 @@
+[build]
+  publish = "."
+  command = "node --check script.js && node --check theme.js"
+
+[context.deploy-preview]
+  command = "node --check script.js && node --check theme.js"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/theme.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
