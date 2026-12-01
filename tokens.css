@@ -1,0 +1,62 @@
+/* Figma Colors collection and all ten local Geist text styles, 2026-11-22.
+   AUTO line heights use Geist's rendered metrics (49px / 39px). */
+:root {
+  --color-background-page: #fcfcfc;
+  --color-text-primary: #0e0e0e;
+  --color-text-secondary: #6f6f6f;
+  --color-text-tertiary: #818080;
+  --color-text-muted: #8c8c8c;
+  --color-text-inactive: #ababab;
+  --color-text-heading-muted: #b5b5b5;
+  --color-text-heading: #262626;
+  --color-text-quote: #555555;
+  --color-accent-linkedin: #2769a7;
+  --color-accent-linkedin-4: #2769a70a;
+  --color-surface-tag: #2423230a;
+  --color-placeholder-cover: #d9d9d9;
+  --color-border-divider: #e3e3e3;
+  --color-icon-primary: #0e0e0e;
+  --color-icon-muted: #b5b5b5;
+  --color-icon-moon: var(--color-text-inactive);
+  --font-family: 'Geist', sans-serif;
+  --font-heading-hero: 500 1.875rem/1.2 var(--font-family);
+  --font-heading-h2: 500 2.375rem/1.24 var(--font-family);
+  --font-heading-mobile: 500 1.875rem/1.2 var(--font-family);
+  --font-title-card: 500 1rem/1 var(--font-family);
+  --font-title-menu: 500 1.25rem/1 var(--font-family);
+  --font-body-paragraph: 400 .9375rem/1.4 var(--font-family);
+  --font-body-label: 400 .9375rem/1 var(--font-family);
+  --font-body-link: 400 .9375rem/1 var(--font-family);
+  --font-body-link-accent: 500 .9375rem/1 var(--font-family);
+  --font-body-tag-small: 400 .8125rem/1.35 var(--font-family);
+  --tracking: -.01em;
+  --color-surface-cover: #f8f8f8;
+  --color-photo-secondary: #ebebeb;
+  --color-button-text: #fcfcfc;
+  --color-overlay: #000c;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --duration-photos: 350ms;
+}
+/* Figma currently defines Light only. Dark extends the same semantic roles. */
+:root[data-theme="dark"] {
+  --color-icon-moon: #fcfcfc;
+  --color-background-page: #141414;
+  --color-text-primary: #f2f2f2;
+  --color-text-secondary: #b0b0b0;
+  --color-text-tertiary: #a6a6a6;
+  --color-text-muted: #a0a0a0;
+  --color-text-inactive: #818181;
+  --color-text-heading-muted: #898989;
+  --color-text-heading: #ebebeb;
+  --color-text-quote: #bdbdbd;
+  --color-accent-linkedin: #82b8ea;
+  --color-accent-linkedin-4: #82b8ea14;
+  --color-surface-tag: #ffffff0f;
+  --color-placeholder-cover: #303030;
+  --color-surface-cover: #202020;
+  --color-photo-secondary: #292929;
+  --color-border-divider: #353535;
+  --color-icon-primary: #f2f2f2;
+  --color-icon-muted: #818181;
+  --color-button-text: #141414;
+}
