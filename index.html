@@ -2,50 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#fcfcfc" />
   <meta name="description" content="Maxim Sitov — Product Designer with 10+ years of experience designing complex digital products." />
   <title>Maxim Sitov — Product Designer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="./tokens.css?v=20261123-mobile-covers" />
+  <link rel="stylesheet" href="./styles.css?v=20261123-mobile-covers" />
+  <script src="./script.js?v=20261123-mobile-covers" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
   <div class="site">
     <header class="site-header" id="top">
       <div class="site-header__social" id="social-links" aria-label="Social links"></div>
-      <a class="mobile-logo" href="#top" aria-label="Maxim Sitov, top of page">Maxim Sitov<span class="mobile-logo__dot">.</span></a>
+      <a class="mobile-logo" href="mailto:sitov.maxim@gmail.com">sitov.maxim@gmail.com</a>
       <nav class="site-header__nav" aria-label="Primary navigation">
-        <span class="nav-link nav-link--pending" data-i18n="navCv" title="CV link to be added">CV</span>
-        <a class="nav-link" href="#work" data-i18n="navWork">Selected Work</a>
-        <a class="nav-link" href="#experience" data-i18n="navExperience">Experience</a>
-        <a class="nav-link" href="#about" data-i18n="navAbout">About</a>
+        <a class="nav-link" data-cv data-i18n="navCv" href="./assets/CV-EN.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf">CV</a>
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to Russian">EN</button>
       </nav>
       <div class="mobile-actions">
         <button class="lang-toggle lang-toggle--mobile" type="button" id="lang-toggle-mobile" aria-label="Switch to Russian">EN</button>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
-          <span></span><span></span>
+          <img class="menu-icon" src="./assets/menu.svg" width="26" height="18" alt="" /><img class="close-icon" src="./assets/close.svg" width="48" height="48" alt="" />
         </button>
       </div>
     </header>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-      <div class="mobile-nav__primary">
-        <a href="#work" data-i18n="navWork">Selected Work</a>
-        <a href="#experience" data-i18n="navExperience">Experience</a>
-        <a href="#about" data-i18n="navAbout">About</a>
+      <div class="mobile-nav__content">
+        <div class="mobile-nav__primary">
+          <a href="#work"><span class="menu-hint" data-i18n="menuProjects">8 projects</span><span data-i18n="navWork">Selected Work</span></a>
+          <a href="#experience"><span class="menu-hint" data-i18n="menuYears">10+ years</span><span data-i18n="navExperience">Experience</span></a>
+          <a data-cv href="./assets/CV-EN.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf"><span class="menu-hint">PDF</span><span data-i18n="navCv">CV</span></a>
+        </div>
+        <div class="mobile-nav__social" id="mobile-social-links"></div>
+        <div class="mobile-nav__contact"><p class="menu-hint" data-i18n="letsTalk">Let's talk.</p><div id="mobile-contact-links"></div></div>
       </div>
-      <div class="mobile-nav__social" id="mobile-social-links"></div>
     </nav>
 
     <main id="main">
       <section class="hero" id="about" aria-labelledby="hero-title">
         <div class="hero__portrait-wrap">
-          <img src="./assets/maxim.png" alt="Portrait of Maxim Sitov" class="hero__portrait" width="124" height="124" />
+          <picture><source media="(max-width:767px)" srcset="./assets/maxim-mobile.png" /><img src="./assets/maxim-desktop.png" alt="Portrait of Maxim Sitov" class="hero__portrait" width="124" height="124" /></picture>
         </div>
         <div class="content-container hero__content">
           <h1 class="hero__title" id="hero-title"></h1>
@@ -63,17 +64,11 @@
         <div class="work__mobile">
           <div class="work-carousel" id="work-carousel" tabindex="0" aria-label="Swipe through selected projects"></div>
           <div class="carousel-bottom-row">
-            <div class="carousel-counter" id="carousel-counter" aria-live="polite">01 / 11</div>
-            <div class="carousel-arrows">
-              <button type="button" id="carousel-prev" aria-label="Previous project" class="carousel-arrow">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-              <button type="button" id="carousel-next" aria-label="Next project" class="carousel-arrow">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
+            <button type="button" id="carousel-prev" aria-label="Previous project" class="carousel-arrow"><img src="./assets/left.svg" width="24" height="24" alt="" /></button>
+            <button id="view-all" class="view-all" type="button" aria-expanded="false" aria-controls="mobile-all-projects"><span id="view-all-label">Show all projects</span><span class="view-all__count">8</span></button>
+            <button type="button" id="carousel-next" aria-label="Next project" class="carousel-arrow"><img src="./assets/right.svg" width="24" height="24" alt="" /></button>
           </div>
-          <button id="view-all" class="view-all" type="button" aria-expanded="false" aria-controls="mobile-all-projects"><span id="view-all-label">View all projects</span><span class="view-all__icon" aria-hidden="true">↗</span></button>
+          <span id="carousel-counter" class="sr-only" aria-live="polite"></span>
           <div id="mobile-all-projects" class="mobile-all-projects" hidden></div>
         </div>
       </section>
