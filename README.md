@@ -1,6 +1,12 @@
 # Maxim Sitov — Portfolio
 
-## FATRA preview update — 13 December 2026
+## FATRA case study — 13 December 2026
+
+`fatra.html` is the first case page (copy in `case-fatra.js`, images in `assets/cases/fatra`, shared `.case*` styles). The FATRA preview on the homepage and in the catalog links to it through the project's `href`; the user approved publication.
+
+The preview video was re-rendered from the motion source in two sizes: `fatra-preview-v3-960.mp4` and `fatra-preview-v3-1920.mp4`. `previewSource` in `script.js` picks one by the card's physical pixel width. The notes below on `fatra-preview-v2.mp4` are historical.
+
+## FATRA preview update — 13 December 2026 (historical)
 
 Current local FATRA uses `fatra-preview-v2.mp4`, 1920 × 1264, 36.8 seconds, copied without re-encoding. Its card now matches the exact 120:79 video ratio. The user approved synchronizing this replacement to GitHub. Netlify publication remains stopped. Earlier 4:3/original-file notes below are historical.
 

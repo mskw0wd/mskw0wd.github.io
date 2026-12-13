@@ -290,3 +290,61 @@ a.all-projects-card:hover { text-decoration: none; }
 @media (max-width: 767px), (hover: none), (pointer: coarse) {
   .project-video-toggle { display: none; }
 }
+
+/* Case study pages: shared Figma template (FATRA 592:22071, 1920px). */
+.case { width: min(calc(100% - 2 * var(--page-pad)), 1776px); margin: 240px auto 0; container-type: inline-size; }
+/* The contents column keeps its own space; visuals are centred once the page is wide enough. */
+.case__grid { --case-toc: 200px; --case-gap: max(40px, (100cqw - 1224px) / 2 - var(--case-toc)); --case-media: min(1224px, 100cqw - var(--case-toc) - var(--case-gap)); --case-indent: calc(var(--case-media) * .2876); display: grid; grid-template-columns: var(--case-toc) minmax(0, 1fr); column-gap: var(--case-gap); row-gap: 100px; }
+.case__grid :is(h1, h2, h3, p, a, dt, dd, figcaption) { letter-spacing: var(--tracking); }
+.case__grid > * { grid-column: 2; min-width: 0; }
+.case__grid > .case-toc { grid-column: 1; grid-row: 1 / span 7; align-self: start; position: sticky; top: 72px; }
+.case-text { width: min(560px, 100% - var(--case-indent)); margin-left: var(--case-indent); }
+.case-text p { margin: 0; }
+.case-label { margin: 0; color: var(--color-text-muted); font: var(--font-body-tag-small); line-height: 1; }
+.case-title { margin: 0; color: var(--color-text-heading); font: var(--font-heading-h2); white-space: pre-line; }
+.case-toc ol { margin: 9px 0 0; padding: 0; list-style: none; }
+.case-toc a { display: flex; gap: 7px; padding-block: 9px; color: var(--color-text-muted); }
+.case-toc a[aria-current] { color: var(--color-text-primary); }
+.case-intro__text { display: flex; flex-direction: column; gap: 20px; margin-bottom: 56px; }
+.case-intro__name { color: var(--color-text-secondary); font: var(--font-body-label); }
+.case-facts { display: flex; flex-direction: column; gap: 8px; margin: 0; padding-top: 12px; }
+.case-facts > div { display: flex; gap: 4px; }
+.case-facts dt { flex: none; color: var(--color-text-secondary); }
+.case-facts dd { margin: 0; }
+.case-section { display: flex; flex-direction: column; gap: 40px; scroll-margin-top: 44px; }
+.case-section__heading { display: flex; flex-direction: column; gap: 16px; }
+.case-paragraphs { display: flex; flex-direction: column; gap: 16px; white-space: pre-line; }
+.case-topics { display: flex; flex-direction: column; gap: 24px; }
+.case-topics h3 { margin: 0 0 10px; color: var(--color-text-heading); font: var(--font-title-menu); }
+.case-topics p { color: var(--color-text-secondary); }
+.case-visual { width: var(--case-media); margin: 0; }
+.case-visual img { display: block; width: 100%; height: auto; border-radius: var(--case-radius); }
+.case-visual figcaption { margin-top: 16px; color: var(--color-text-secondary); text-align: center; }
+.case-screens { --case-outset: clamp(0px, (var(--case-gap) - 40px) * 1.8334, 66px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 3.148%; width: calc(var(--case-media) + 2 * var(--case-outset)); margin-left: calc(-1 * var(--case-outset)); }
+.case-screens img { display: block; width: 100%; height: auto; aspect-ratio: 237.09 / 514; object-fit: cover; object-position: top; border-radius: 8.43px; }
+.case-contact { margin-top: -20px; }
+.case-contact p { margin: 12px 0 32px; white-space: pre-line; }
+.case + .site-footer { margin-top: 80px; }
+@media (max-width: 1400px) { .case { margin-top: 160px; } }
+@media (max-width: 1100px) {
+  .case { margin-top: 112px; }
+  .case__grid { --case-media: 100cqw; --case-indent: max(0px, (100cqw - 560px) / 2); grid-template-columns: minmax(0, 1fr); row-gap: 88px; }
+  .case__grid > *, .case__grid > .case-toc { grid-column: 1; grid-row: auto; }
+  .case__grid > .case-toc { position: static; margin-left: var(--case-indent); }
+  /* Out of view once the reader scrolls on, so no item is singled out. */
+  .case-toc a[aria-current] { color: var(--color-text-muted); }
+  .case-screens, .case-visual--wide .case-visual__scroll { width: auto; margin-inline: calc(-1 * var(--page-pad)); padding-inline: var(--page-pad); scroll-padding-inline: var(--page-pad); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .case-screens { display: flex; gap: 24px; scroll-snap-type: x proximity; }
+  .case-screens img { flex: none; width: 237px; scroll-snap-align: start; }
+}
+@media (max-width: 767px) {
+  .case { margin-top: 72px; }
+  .case__grid { row-gap: 72px; }
+  .case__grid .case-title { font: var(--font-heading-mobile); letter-spacing: -.02em; }
+  .case-intro__text { margin-bottom: 40px; }
+  .case-section { gap: 32px; scroll-margin-top: 24px; }
+  .case-paragraphs, .case-contact p { white-space: normal; }
+  .case-visual--wide img { width: 760px; max-width: none; }
+  .case-contact { margin-top: 0; }
+  .case + .site-footer { margin-top: 72px; }
+}

@@ -140,8 +140,8 @@
     },
     {
       "id": "fatra",
-      "href": "",
-      "image": "assets/projects/posters/fatra-v2.jpg",
+      "href": "./fatra.html",
+      "image": "assets/projects/posters/fatra-v3.jpg",
       "name": {
         "ru": "FATRA",
         "en": "FATRA"
@@ -160,7 +160,8 @@
       },
       "column": 3,
       "coverFormat": "landscape",
-      "video": "assets/projects/videos/fatra-preview-v2.mp4",
+      "video": "assets/projects/videos/fatra-preview-v3-1920.mp4",
+      "videoCompact": "assets/projects/videos/fatra-preview-v3-960.mp4",
       "videoWidth": 1920,
       "videoHeight": 1264,
       "videoBackground": "#ffffff"

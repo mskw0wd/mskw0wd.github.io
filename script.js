@@ -147,8 +147,8 @@ const PROJECTS = [
   },
   {
     "id": "fatra",
-    "href": "",
-    "image": "assets/projects/posters/fatra-v2.jpg",
+    "href": "./fatra.html",
+    "image": "assets/projects/posters/fatra-v3.jpg",
     "name": {
       "ru": "FATRA",
       "en": "FATRA"
@@ -167,7 +167,8 @@ const PROJECTS = [
     },
     "column": 3,
     "coverFormat": "landscape",
-    "video": "assets/projects/videos/fatra-preview-v2.mp4",
+    "video": "assets/projects/videos/fatra-preview-v3-1920.mp4",
+    "videoCompact": "assets/projects/videos/fatra-preview-v3-960.mp4",
     "videoWidth": 1920,
     "videoHeight": 1264,
     "videoBackground": "#ffffff"
@@ -410,6 +411,10 @@ const COPY = {
 
 const $ = (selector) => document.querySelector(selector);
 const IS_PROJECTS_PAGE = document.body.dataset.page === 'projects';
+const IS_CASE_PAGE = document.body.dataset.page === 'case';
+const IS_HOME_PAGE = !IS_PROJECTS_PAGE && !IS_CASE_PAGE;
+// Each case page ships its own copy file, loaded before this script.
+if (window.CASE_COPY) for (const key of Object.keys(COPY)) Object.assign(COPY[key], window.CASE_COPY[key]);
 let savedLanguage = 'en';
 try { savedLanguage = localStorage.getItem('portfolio-lang') || 'en'; } catch(e) {}
 let locale = (new URLSearchParams(location.search).get('lang') || savedLanguage) === 'ru' ? 'ru' : 'en';
@@ -537,7 +542,7 @@ function projectCard(project) {
   outer.dataset.coverFormat = project.coverFormat;
   outer.style.setProperty('--cover-ratio', `${format.width} / ${format.height}`);
   const cover = document.createElement(project.href ? 'a' : 'div');
-  if (project.href) { cover.href = project.href; cover.setAttribute('aria-label', project.name[locale]); }
+  if (project.href) { cover.href = `${project.href}?lang=${locale}`; cover.setAttribute('aria-label', (locale === 'ru' ? 'Открыть кейс ' : 'Open case study: ') + project.name[locale]); }
   cover.className = 'project-card__image';
   let media = cover;
   if (project.video) {
@@ -546,6 +551,7 @@ function projectCard(project) {
     media.setAttribute('aria-label', (locale === 'ru' ? 'Превью ' : 'Preview: ') + project.name[locale]);
     const video = document.createElement('video'); video.className = 'project-card__video';
     video.dataset.src = project.video; video.dataset.project = project.id;
+    if (project.videoCompact) video.dataset.srcCompact = project.videoCompact;
     video.poster = project.image; video.width = project.videoWidth; video.height = project.videoHeight;
     video.preload = 'none'; video.autoplay = true; video.loop = true;
     video.muted = true; video.defaultMuted = true; video.playsInline = true;
@@ -575,15 +581,21 @@ function projectCard(project) {
   const title = document.createElement(IS_PROJECTS_PAGE ? 'h2' : 'h3'); title.className = 'project-card__title'; title.textContent = project.title[locale];
   const description = document.createElement('p'); description.className = 'project-card__description'; description.textContent = project.description[locale];
   meta.append(info, title, description);
-  if (project.href || project.id === 'juicybet') {
+  if (project.id === 'juicybet') {
     const link = document.createElement('a'); link.className = 'project-card__link';
-    link.href = project.href || 'https://medium.com/@cryptoblogh2/juicybet-azuro-ecosystem-%D0%BE%D0%B1%D0%B7%D0%BE%D1%80-4-3f84a60ff603';
-    link.textContent = project.href ? (locale === 'ru' ? 'Читать кейс' : 'Read case study') : (locale === 'ru' ? 'Читать на Medium' : 'Read on Medium');
+    link.href = 'https://medium.com/@cryptoblogh2/juicybet-azuro-ecosystem-%D0%BE%D0%B1%D0%B7%D0%BE%D1%80-4-3f84a60ff603';
+    link.textContent = locale === 'ru' ? 'Читать на Medium' : 'Read on Medium';
     link.target = '_blank'; link.rel = 'noopener noreferrer'; link.append(figmaIcon('arrow-case')); meta.append(link);
   }
   outer.append(media, meta); return outer;
 }
 // Video decoding is native; JavaScript only manages visibility and user intent.
+// Browsers shrink video without smoothing, so small text breaks up beyond a ~2:1 reduction.
+// Use the 960px file while the card covers up to 720 physical pixels.
+function previewSource(video) {
+  const pixels = video.clientWidth * (window.devicePixelRatio || 1);
+  return video.dataset.srcCompact && pixels <= 720 ? video.dataset.srcCompact : video.dataset.src;
+}
 function setupProjectMedia() {
   const videos = [...$('#project-grid').querySelectorAll('video[data-src]')];
   if (!videos.length) { cleanupProjectMedia = () => {}; return; }
@@ -602,7 +614,7 @@ function setupProjectMedia() {
       if (state.failed) return;
       const play = state.visible && !document.hidden && !pausedPreviews.has(id) && (!reducedMotion.matches || state.manualPlay);
       if (play) {
-        if (!video.hasAttribute('src')) video.src = video.dataset.src;
+        if (!video.hasAttribute('src')) video.src = previewSource(video);
         const promise = video.play();
         if (promise) promise.catch(() => updateControl());
       } else video.pause();
@@ -658,6 +670,7 @@ function layoutProjectGrid() {
   });
 }
 function renderProjects() {
+  if (IS_CASE_PAGE) return;
   cleanupProjectMedia();
   const projects = IS_PROJECTS_PAGE ? ALL_PROJECTS : window.matchMedia('(max-width: 767px)').matches ? MOBILE_PROJECTS : PROJECTS;
   const cards = projects.map(projectCard);
@@ -796,20 +809,54 @@ function renderSocialLinks() {
   desktop.append(entry(SETTINGS.email,'mailto:'+SETTINGS.email));
   contact.append(entry(SETTINGS.email,'mailto:'+SETTINGS.email,true));
 }
+function setupCasePage() {
+  const links = [...document.querySelectorAll('.case-toc a')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const scrollers = document.querySelectorAll('[data-case-scroll]');
+  let frame = 0;
+  function update() {
+    frame = 0;
+    const line = Math.min(innerHeight * .4, 400);
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let active = 0;
+    sections.forEach((section, index) => { if (section.getBoundingClientRect().top <= line) active = index; });
+    if (atEnd) active = sections.length - 1;
+    links.forEach((link, index) => {
+      if (index === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  addEventListener('scroll', schedule, { passive: true });
+  // Wide visuals scroll sideways on narrow screens; make them reachable by keyboard only then.
+  const observer = new ResizeObserver(() => {
+    scrollers.forEach(element => {
+      if (element.scrollWidth > element.clientWidth + 1) { element.tabIndex = 0; element.setAttribute('role', 'region'); }
+      else { element.removeAttribute('tabindex'); element.removeAttribute('role'); }
+    });
+    schedule();
+  });
+  observer.observe($('#main'));
+  scrollers.forEach(element => observer.observe(element));
+  update();
+}
 function applyLanguage(nextLocale) {
   locale = nextLocale;
   const copy = COPY[locale];
   document.documentElement.lang = locale;
   document.querySelectorAll('[data-cv]').forEach(link=>{link.href=locale==='en'?'./assets/CV-EN.pdf':'./assets/CV-RU.pdf';});
-  document.title = IS_PROJECTS_PAGE ? `${copy.allProjectsTitle.replace(/\n/g, ' ').replace(/\.$/, '')} — ${locale === 'en' ? 'Maxim Sitov' : 'Максим Ситов'}` : (locale === 'en' ? 'Maxim Sitov — Product Designer' : 'Максим Ситов — продуктовый дизайнер');
+  document.title = IS_CASE_PAGE ? `${document.body.dataset.case} — ${locale === 'en' ? 'Maxim Sitov' : 'Максим Ситов'}` : IS_PROJECTS_PAGE ? `${copy.allProjectsTitle.replace(/\n/g, ' ').replace(/\.$/, '')} — ${locale === 'en' ? 'Maxim Sitov' : 'Максим Ситов'}` : (locale === 'en' ? 'Maxim Sitov — Product Designer' : 'Максим Ситов — продуктовый дизайнер');
   document.querySelectorAll('[data-home-section]').forEach(link => { link.href = `./index.html?lang=${locale}#${link.dataset.homeSection}`; });
   if (IS_PROJECTS_PAGE) document.querySelector('meta[name=description]').content = copy.allProjectsDescription.replace(/\n/g, ' ');
+  if (IS_CASE_PAGE) document.querySelector('meta[name=description]').content = copy.caseSummary;
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.alt = copy[el.dataset.i18nAlt]; });
+  document.querySelectorAll('[data-i18n-label]').forEach(el => { el.setAttribute('aria-label', copy[el.dataset.i18nLabel]); });
   for(const el of document.querySelectorAll('[data-i18n]')) {
     const key = el.dataset.i18n;
     if(key==='experienceTitle' || key==='reviewsTitle') el.innerHTML=copy[key];
     else el.textContent=copy[key];
   }
-  if (!IS_PROJECTS_PAGE) {
+  if (IS_HOME_PAGE) {
     const ru = locale === 'ru';
     $('#hero-title').textContent=copy.heroTitle;
     $('#hero-subtitle').textContent=copy.heroSubtitle;
@@ -829,7 +876,7 @@ function applyLanguage(nextLocale) {
   const menuOpen=$('#menu-toggle').getAttribute('aria-expanded')==='true';
   $('#menu-toggle').setAttribute('aria-label',locale==='en'?(menuOpen?'Close menu':'Open menu'):(menuOpen?'Закрыть меню':'Открыть меню'));
   renderProjects();
-  if (!IS_PROJECTS_PAGE) { renderExperience(); renderReviews(); }
+  if (IS_HOME_PAGE) { renderExperience(); renderReviews(); }
   document.dispatchEvent(new Event('languagechange'));
   try { localStorage.setItem('portfolio-lang',locale); } catch(e) {}
   try { const u=new URL(location.href);u.searchParams.set('lang',locale);history.replaceState(null,'',u); } catch(e) {}
@@ -837,12 +884,15 @@ function applyLanguage(nextLocale) {
 function setup() {
   $('#year').textContent=String(new Date().getFullYear());
   renderSocialLinks();
-  if (!IS_PROJECTS_PAGE) setupHeroPhotos();
+  if (IS_HOME_PAGE) setupHeroPhotos();
   $('#lang-toggle').addEventListener('click',()=>applyLanguage(locale==='en'?'ru':'en'));
   $('#lang-toggle-mobile').addEventListener('click',()=>applyLanguage(locale==='en'?'ru':'en'));
-  const gridObserver = new ResizeObserver(() => requestAnimationFrame(layoutProjectGrid));
-  gridObserver.observe($('#project-grid'));
-  document.fonts.ready.then(layoutProjectGrid);
+  if (!IS_CASE_PAGE) {
+    const gridObserver = new ResizeObserver(() => requestAnimationFrame(layoutProjectGrid));
+    gridObserver.observe($('#project-grid'));
+    document.fonts.ready.then(layoutProjectGrid);
+    window.addEventListener('resize', layoutProjectGrid, {passive:true});
+  }
   const menu=$('#menu-toggle');
   const mobileNav=$('#mobile-nav');
   let menuScrollY=0;
@@ -868,9 +918,9 @@ function setup() {
       else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
     }
   });
-  window.matchMedia('(min-width:768px)').addEventListener('change',e=>{if(e.matches)setMenu(false);if(!IS_PROJECTS_PAGE)renderProjects();});
+  window.matchMedia('(min-width:768px)').addEventListener('change',e=>{if(e.matches)setMenu(false);if(IS_HOME_PAGE)renderProjects();});
   applyLanguage(locale);
-  window.addEventListener('resize', layoutProjectGrid, {passive:true});
+  if (IS_CASE_PAGE) setupCasePage();
 }
 if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup);
 else setup();
