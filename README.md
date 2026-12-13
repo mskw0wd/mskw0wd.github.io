@@ -2,7 +2,7 @@
 
 ## Publication — 13 December 2026
 
-Production domain: https://mxstv.work. GitHub Pages publishes the root of `main` in `mskw0wd/mskw0wd.github.io`. The Netlify deployment notes below describe the historical setup.
+Production domain: https://mxstv.work is currently served by the existing Netlify project `mskw0w` using manual deployments. Source is synchronized to `main` and `feature/homepage-redesign` in `mskw0wd/mskw0wd.github.io`. GitHub Pages also builds `main`, but current domain DNS points to Netlify; pushing Git alone does not update the domain. Publish the exact runtime files from the Git snapshot to the existing Netlify project. This routing was rechecked on 13 December 2026.
 
 ## Coinask updated source — 13 December 2026
 
