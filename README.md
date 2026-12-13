@@ -6,7 +6,7 @@ Current local FATRA uses `fatra-preview-v2.mp4`, 1920 × 1264, 36.8 seconds, cop
 
 ## Publication — 13 December 2026
 
-Production domain: https://mxstv.work. On 13 December 2026, DNS was switched from Netlify to GitHub Pages. GitHub Pages automatically publishes the root of `main` in `mskw0wd/mskw0wd.github.io`. The four apex A records point to 185.199.108.153 through 185.199.111.153; `www` points to `mskw0wd.github.io`. Namecheap BasicDNS, mail forwarding MX and SPF records are preserved. Netlify manual uploads are no longer part of the publication workflow. The custom domain is already configured in GitHub Pages; HTTPS issuance is being verified.
+Production domain: https://mxstv.work. On 13 December 2026, DNS was switched from Netlify to GitHub Pages. GitHub Pages automatically publishes the root of `main` in `mskw0wd/mskw0wd.github.io`. The four apex A records point to 185.199.108.153 through 185.199.111.153; `www` points to `mskw0wd.github.io`. Namecheap BasicDNS, mail forwarding MX and SPF records are preserved. Netlify manual uploads are no longer part of the publication workflow. The custom domain is configured in GitHub Pages, its TLS certificate is issued, and Enforce HTTPS is enabled. Both HTTPS domain variants were verified; `www` redirects to the apex domain.
 
 ## Coinask updated source — 13 December 2026
 
