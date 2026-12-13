@@ -327,7 +327,7 @@ a.all-projects-card:hover { text-decoration: none; }
 .case-visual { width: var(--case-media); margin: 0; }
 .case-visual :is(img, video) { display: block; width: 100%; height: auto; border-radius: var(--case-radius); }
 .case-visual figcaption { margin-top: 16px; color: var(--color-text-secondary); text-align: center; }
-.case-screens { --case-outset: clamp(0px, (var(--case-gap) - 40px) * 1.8334, 66px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 3.148%; width: calc(var(--case-media) + 2 * var(--case-outset)); margin-left: calc(-1 * var(--case-outset)); }
+.case-screens { --case-outset: clamp(0px, (var(--case-gap) - 40px) * 1.8334, 66px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 6.296%; width: calc(var(--case-media) + 2 * var(--case-outset)); margin-left: calc(-1 * var(--case-outset)); }
 .case-screens img { display: block; width: 100%; height: auto; aspect-ratio: 237.09 / 514; object-fit: cover; object-position: top; border-radius: 8.43px; }
 .case-contact { margin-top: -20px; }
 .case-contact p { margin: 12px 0 32px; white-space: pre-line; }
@@ -341,7 +341,7 @@ a.all-projects-card:hover { text-decoration: none; }
   /* Out of view once the reader scrolls on, so no item is singled out. */
   .case-toc a[aria-current] { color: var(--color-text-muted); }
   .case-screens, .case-visual--wide .case-visual__scroll { width: auto; margin-inline: calc(-1 * var(--page-pad)); padding-inline: var(--page-pad); scroll-padding-inline: var(--page-pad); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .case-screens { display: flex; gap: 24px; scroll-snap-type: x proximity; }
+  .case-screens { display: flex; gap: 48px; scroll-snap-type: x proximity; }
   .case-screens img { flex: none; width: 237px; scroll-snap-align: start; }
 }
 @media (max-width: 767px) {
