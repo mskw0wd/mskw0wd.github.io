@@ -17,21 +17,186 @@ const SETTINGS = {
 };
 
 // Published project previews. Case links can be added when the full case studies are ready.
+// Figma Preview variants: use these exact proportions at every breakpoint.
+const COVER_FORMATS = Object.freeze({
+  tall: { width: 452, height: 678 },
+  medium: { width: 452, height: 516 },
+  wide: { width: 452, height: 254 },
+  landscape: { width: 452, height: 339 }
+});
 const PROJECTS = [
   {
     "id": "coinask",
     "name": {
-      "en": "Coinask",
-      "ru": "Coinask"
+      "ru": "Coinask",
+      "en": "Coinask"
     },
     "type": {
-      "en": "Crypto Analytics",
-      "ru": "Криптоаналитика"
+      "ru": "Fintech / AI",
+      "en": "Fintech / AI"
     },
     "href": "",
-    "image": "assets/projects/Coinask.png",
-    "ratio": "422/557"
+    "image": "assets/projects/posters/coinask-v2.jpg",
+    "title": {
+      "ru": "Понятная картина криптопортфеля",
+      "en": "A clearer picture of a crypto portfolio"
+    },
+    "description": {
+      "ru": "Портфельная аналитика: состав активов, диверсификация, риски и неиспользуемый капитал.",
+      "en": "Portfolio analytics covering asset allocation, diversification, risk and idle capital."
+    },
+    "column": 1,
+    "coverFormat": "tall",
+    "video": "assets/projects/videos/coinask-preview-v2.mp4",
+    "videoWidth": 1080,
+    "videoHeight": 1620,
+    "videoBackground": "#f5f5f5"
   },
+  {
+    "id": "tribe",
+    "href": "",
+    "image": "assets/projects/Tribe.png",
+    "name": {
+      "ru": "Tribe",
+      "en": "Tribe"
+    },
+    "type": {
+      "ru": "Community / UI Concept",
+      "en": "Community / UI Concept"
+    },
+    "title": {
+      "ru": "Новый взгляд на интерфейс сообществ",
+      "en": "Rethinking the community interface"
+    },
+    "description": {
+      "ru": "Концепт обновления ленты, навигации и брендинга сообществ в светлой и тёмной темах.",
+      "en": "A UI refresh concept for community feeds, navigation and branding in light and dark themes."
+    },
+    "column": 2,
+    "coverFormat": "wide"
+  },
+  {
+    "id": "ictools",
+    "name": {
+      "ru": "ICTools",
+      "en": "ICTools"
+    },
+    "type": {
+      "ru": "B2B / Production Tools",
+      "en": "B2B / Production Tools"
+    },
+    "href": "",
+    "image": "assets/projects/ICTools.png",
+    "title": {
+      "ru": "Задачи, версии и публикация в одном процессе",
+      "en": "Connecting tasks, versions and publishing"
+    },
+    "description": {
+      "ru": "Инструменты для художников: подготовка сцен, проверка качества и передача ассетов команде.",
+      "en": "Tools for artists to prepare scenes, run quality checks and publish assets for their team."
+    },
+    "column": 3,
+    "coverFormat": "medium"
+  },
+  {
+    "id": "quivar",
+    "name": {
+      "ru": "QuivAR",
+      "en": "QuivAR"
+    },
+    "type": {
+      "ru": "Sports / Mobile App",
+      "en": "Sports / Mobile App"
+    },
+    "href": "",
+    "image": "assets/projects/QuivAR.png",
+    "title": {
+      "ru": "Стрельба из лука с дополненной реальностью",
+      "en": "Augmented reality for archery practice"
+    },
+    "description": {
+      "ru": "Сканирование мишеней, анализ выстрелов и результаты тренировок в мобильном приложении.",
+      "en": "A mobile app for target scanning, shot analysis and tracking practice results."
+    },
+    "column": 1,
+    "coverFormat": "medium"
+  },
+  {
+    "id": "vprognoze-web",
+    "name": {
+      "ru": "ВПрогнозе",
+      "en": "Vprognoze"
+    },
+    "type": {
+      "ru": "Sports / Web & Mobile",
+      "en": "Sports / Web & Mobile"
+    },
+    "href": "",
+    "image": "assets/projects/VPROGNOZE - Web.png",
+    "title": {
+      "ru": "Спортивные прогнозы и статистика авторов",
+      "en": "Sports predictions and forecaster statistics"
+    },
+    "description": {
+      "ru": "Веб- и мобильные интерфейсы: лента прогнозов, профили и показатели авторов.",
+      "en": "Web and mobile interfaces for prediction feeds, profiles and forecaster statistics."
+    },
+    "column": 2,
+    "mobileImage": "assets/projects/VP - Mobile.png",
+    "coverFormat": "medium"
+  },
+  {
+    "id": "fatra",
+    "href": "",
+    "image": "assets/projects/posters/fatra-original.jpg",
+    "name": {
+      "ru": "FATRA",
+      "en": "FATRA"
+    },
+    "type": {
+      "ru": "Fintech / Web Design",
+      "en": "Fintech / Web Design"
+    },
+    "title": {
+      "ru": "Как объяснить сложную инвестиционную модель",
+      "en": "Making a complex investment model easier to understand"
+    },
+    "description": {
+      "ru": "Сайт токенизированной кредитной платформы в GCC: модель финансирования бизнеса и информация для инвесторов.",
+      "en": "A website for a tokenized SME credit platform in the GCC, explaining its model and investor offering."
+    },
+    "column": 3,
+    "coverFormat": "landscape",
+    "video": "assets/projects/videos/fatra-original.mp4",
+    "videoWidth": 1920,
+    "videoHeight": 1440,
+    "videoBackground": "#ffffff"
+  },
+  {
+    "id": "element360",
+    "name": {
+      "ru": "Element360",
+      "en": "Element360"
+    },
+    "type": {
+      "ru": "Real Estate / Web Design",
+      "en": "Real Estate / Web Design"
+    },
+    "href": "",
+    "image": "assets/projects/Element360.png",
+    "title": {
+      "ru": "Недвижимость в контексте района",
+      "en": "Property in its neighbourhood context"
+    },
+    "description": {
+      "ru": "Сайт недвижимости в Дубае: объекты, инфраструктура и особенности района.",
+      "en": "A Dubai real estate website presenting properties, local amenities and neighbourhood details."
+    },
+    "column": 2,
+    "coverFormat": "wide"
+  }
+];
+const ARCHIVE_PROJECTS = [
   {
     "id": "reachgoals",
     "name": {
@@ -39,12 +204,20 @@ const PROJECTS = [
       "ru": "ReachGoals"
     },
     "type": {
-      "en": "Habit Tracker",
-      "ru": "Трекер привычек"
+      "en": "Productivity / Mobile App",
+      "ru": "Productivity / Mobile App"
     },
     "href": "",
     "image": "assets/projects/ReachGoals.png",
-    "ratio": "422/248"
+    "title": {
+      "ru": "Привычки и личные цели",
+      "en": "Habits and personal goals"
+    },
+    "description": {
+      "ru": "Интерфейс трекера привычек.",
+      "en": "A habit tracker interface."
+    },
+    "coverFormat": "wide"
   },
   {
     "id": "juicybet",
@@ -53,84 +226,24 @@ const PROJECTS = [
       "ru": "JuicyBet"
     },
     "type": {
-      "en": "Web3 Betting",
-      "ru": "Web3-ставки"
+      "en": "Web3 / Web App",
+      "ru": "Web3 / Web App"
     },
     "href": "",
     "image": "assets/projects/JuicyBet.png",
-    "ratio": "422/248"
-  },
-  {
-    "id": "quivar",
-    "name": {
-      "en": "QuivAR",
-      "ru": "QuivAR"
+    "title": {
+      "ru": "Ставки в Web3",
+      "en": "Betting in Web3"
     },
-    "type": {
-      "en": "Archery App",
-      "ru": "Приложение для лучников"
+    "description": {
+      "ru": "Интерфейс платформы ставок в экосистеме Web3.",
+      "en": "A betting platform interface for the Web3 ecosystem."
     },
-    "href": "",
-    "image": "assets/projects/QuivAR.png",
-    "ratio": "422/557"
-  },
-  {
-    "id": "ictools",
-    "name": {
-      "en": "IC Tools",
-      "ru": "IC Tools"
-    },
-    "type": {
-      "en": "Production Tools",
-      "ru": "Инструменты продакшена"
-    },
-    "href": "",
-    "image": "assets/projects/ICTools.png",
-    "ratio": "422/488"
-  },
-  {
-    "id": "vprognoze-web",
-    "name": {
-      "en": "Vprognoze — Web",
-      "ru": "ВПрогнозе — Веб"
-    },
-    "type": {
-      "en": "Sports Platform",
-      "ru": "Спортивная платформа"
-    },
-    "href": "",
-    "image": "assets/projects/VPROGNOZE - Web.png",
-    "ratio": "735/557"
-  },
-  {
-    "id": "vprognoze-mobile",
-    "name": {
-      "en": "Vprognoze — Mobile",
-      "ru": "ВПрогнозе — Мобайл"
-    },
-    "type": {
-      "en": "Mobile App",
-      "ru": "Мобильное приложение"
-    },
-    "href": "",
-    "image": "assets/projects/VP - Mobile.png",
-    "ratio": "555/479"
-  },
-  {
-    "id": "element360",
-    "name": {
-      "en": "Element360",
-      "ru": "Element360"
-    },
-    "type": {
-      "en": "Real Estate",
-      "ru": "Недвижимость"
-    },
-    "href": "",
-    "image": "assets/projects/Element360.png",
-    "ratio": "422/626"
+    "coverFormat": "wide"
   }
 ];
+const ALL_PROJECTS = [...PROJECTS, ...ARCHIVE_PROJECTS];
+const MOBILE_PROJECTS = ['coinask', 'fatra', 'ictools'].map(id => PROJECTS.find(project => project.id === id));
 
 // Set local src/full paths when the four original photographs are ready.
 // Empty Figma containers remain decorative and do not open an empty Lightbox.
@@ -144,14 +257,17 @@ const HERO_PHOTOS = [
 const COPY = {
   en: {
     skipLink: 'Skip to content',
-    menuProjects:'8 projects', menuYears:'10+ years', menuAboutHint:'A little more', menuAbout:'About me', letsTalk:"Let's talk.", expandText:'Show more', collapseText:'Show less',
+    navHome: 'Home', allProjectsLabel: 'All projects',
+    allProjectsTitle: 'Interfaces shaped by\nwhat people do.',
+    allProjectsDescription: 'Mobile apps, web platforms and tools for teams.\nDifferent industries, user needs and levels of complexity.',
+    menuProjects:'9 projects', menuYears:'10+ years', menuAboutHint:'A little more', menuAbout:'About me', letsTalk:"Let's talk.", expandText:'Show more', collapseText:'Show less',
     navCv: 'CV', navWork: 'Selected Work', navExperience: 'Experience', navAbout: 'About',
     heroTitle: "Hey there, I'm Max",
     heroSubtitle: "I've spent the last 10+ years designing digital products,\nfrom mobile apps and AI tools to complex enterprise platforms.\nYou can explore some of my favourite projects below.",
     heroBackground: 'Along the way, I\'ve worked on projects for Disney and UNICEF, designed products across entertainment, technology and enterprise software at <a href="https://icvr.io/" target="_blank" rel="noopener noreferrer">ICVR</a>, and explored AI and fintech at <a href="https://coinask.ai/" target="_blank" rel="noopener noreferrer">Coinask</a>.',
     heroCurrent: 'I\'m currently designing a secure, collaborative<br class="desktop-break"> note-taking app at <a href="https://fixnote.space/" target="_blank" rel="noopener noreferrer">FixNote</a>. I care as much about how things<br class="desktop-break"> work as how they look.',
     heroTelegram: "Let's talk on Telegram", heroEmail: 'or email me', heroAvailability: 'Open to full-time roles and select freelance work',
-    footerCredit: 'Designed and built by me', footerUpdated: 'Last updated 1 Dec 2026',
+    footerCredit: 'Designed and built by me', footerUpdated: 'Last updated 13 Dec 2026',
     tags: ['AI Interfaces', 'Fintech & Crypto', 'Enterprise Tools', 'Complex Workflows', 'Data Visualization', 'Design Systems', 'Interaction Design'],
     workTitle: 'Selected Work',
     workSubtitle: 'Shipped products, early concepts,\nand design explorations across different industries.',
@@ -162,8 +278,6 @@ const COPY = {
     reviewsSubtitle: "A few words from colleagues and people\nI've had the chance to collaborate with over the years.",
     backTop: 'Back to top ↑',
     projectsLabel: 'Selected projects',
-    carouselLabel: 'Swipe horizontally through selected projects',
-    prevProject: 'Previous project', nextProject: 'Next project',
     experience: [
       {
         company: 'Craftology',
@@ -218,14 +332,17 @@ const COPY = {
   },
   ru: {
     skipLink: 'Перейти к содержимому',
-    menuProjects:'8 проектов', menuYears:'10+ лет', menuAboutHint:'Чуть больше', menuAbout:'Обо мне', letsTalk:'Давай обсудим.', expandText:'Подробнее', collapseText:'Свернуть',
+    navHome: 'На главную', allProjectsLabel: 'Все проекты',
+    allProjectsTitle: 'Интерфейсы вокруг того,\nчто делают люди.',
+    allProjectsDescription: 'Мобильные приложения, веб-сервисы и инструменты для команд.\nРазные индустрии, пользовательские сценарии и масштабы задач.',
+    menuProjects:'9 проектов', menuYears:'10+ лет', menuAboutHint:'Чуть больше', menuAbout:'Обо мне', letsTalk:'Давай обсудим.', expandText:'Подробнее', collapseText:'Свернуть',
     navCv: 'Резюме', navWork: 'Проекты', navExperience: 'Опыт', navAbout: 'Обо мне',
     heroTitle: 'Привет, я Макс',
     heroSubtitle: 'Больше 10 лет я проектирую цифровые продукты: от мобильных приложений и AI-инструментов до сложных корпоративных платформ. Ниже — несколько моих любимых проектов.',
     heroBackground: 'За это время я работал над проектами для Disney и UNICEF, проектировал продукты для индустрии развлечений, технологий и корпоративного ПО в <a href="https://icvr.io/" target="_blank" rel="noopener noreferrer">ICVR</a> и исследовал AI и финтех в <a href="https://coinask.ai/" target="_blank" rel="noopener noreferrer">Coinask</a>.',
     heroCurrent: 'Сейчас я проектирую безопасное приложение для совместной работы с заметками в <a href="https://fixnote.space/" target="_blank" rel="noopener noreferrer">FixNote</a>. Для меня одинаково важно, как продукт работает и как он выглядит.',
     heroTelegram: 'Написать в Telegram', heroEmail: 'или на почту', heroAvailability: 'Открыт к работе в команде и отдельным фриланс-проектам',
-    footerCredit: 'Дизайн и разработка — мои', footerUpdated: 'Обновлено 1 дек. 2026',
+    footerCredit: 'Дизайн и разработка — мои', footerUpdated: 'Обновлено 13 дек. 2026',
     tags: ['AI-интерфейсы', 'Финтех и крипто', 'Корпоративные инструменты', 'Сложные сценарии', 'Визуализация данных', 'Дизайн-системы', 'Дизайн взаимодействия'],
     workTitle: 'Избранные проекты',
     workSubtitle: 'Реализованные продукты, ранние концепции\nи дизайн-исследования из разных индустрий.',
@@ -236,8 +353,6 @@ const COPY = {
     reviewsSubtitle: 'Несколько слов от коллег и людей,\nс которыми мне довелось сотрудничать.',
     backTop: 'Наверх ↑',
     projectsLabel: 'Избранные проекты',
-    carouselLabel: 'Листайте проекты горизонтальным свайпом',
-    prevProject: 'Предыдущий проект', nextProject: 'Следующий проект',
     experience: [
       {
         company: 'Craftology',
@@ -294,11 +409,12 @@ const COPY = {
 
 
 const $ = (selector) => document.querySelector(selector);
+const IS_PROJECTS_PAGE = document.body.dataset.page === 'projects';
 let savedLanguage = 'en';
 try { savedLanguage = localStorage.getItem('portfolio-lang') || 'en'; } catch(e) {}
 let locale = (new URLSearchParams(location.search).get('lang') || savedLanguage) === 'ru' ? 'ru' : 'en';
-let showAll = false;
-let activeIndex = 1;
+let cleanupProjectMedia = () => {};
+const pausedPreviews = new Set();
 const text = (value) => document.createTextNode(value);
 
 function figmaIcon(name) {
@@ -415,57 +531,160 @@ function setupHeroPhotos() {
 function projectCard(project) {
   const outer = document.createElement('article');
   outer.className = `project-card project-card--${project.id}`;
-  outer.style.setProperty("--cover-ratio", project.ratio);
+  outer.dataset.project = project.id;
+  if (project.column) outer.dataset.column = project.column;
+  const format = COVER_FORMATS[project.coverFormat];
+  outer.dataset.coverFormat = project.coverFormat;
+  outer.style.setProperty('--cover-ratio', `${format.width} / ${format.height}`);
   const cover = document.createElement(project.href ? 'a' : 'div');
   if (project.href) { cover.href = project.href; cover.setAttribute('aria-label', project.name[locale]); }
   cover.className = 'project-card__image';
-  if (project.image) {
+  let media = cover;
+  if (project.video) {
+    media = document.createElement('div'); media.className = 'project-card__media';
+    media.tabIndex = 0; media.setAttribute('role', 'group');
+    media.setAttribute('aria-label', (locale === 'ru' ? 'Превью ' : 'Preview: ') + project.name[locale]);
+    media.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' && !event.target.closest('button')) {
+        event.preventDefault(); media.focus({preventScroll:true});
+      }
+    });
+    const video = document.createElement('video'); video.className = 'project-card__video';
+    video.dataset.src = project.video; video.dataset.project = project.id;
+    video.poster = project.image; video.width = project.videoWidth; video.height = project.videoHeight;
+    video.preload = 'none'; video.autoplay = true; video.loop = true;
+    video.muted = true; video.defaultMuted = true; video.playsInline = true;
+    video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', '');
+    video.setAttribute('aria-hidden', 'true');
+    cover.style.setProperty('--preview-background', project.videoBackground);
+    cover.append(video);
+    const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'project-video-toggle';
+    toggle.textContent = locale === 'ru' ? 'Воспроизвести' : 'Play';
+    media.append(cover, toggle);
+  } else {
     const picture = document.createElement('picture');
-    if (project.id !== 'quivar') {
-      const mobile = document.createElement('source');
-      mobile.media = '(max-width: 767px)';
-      mobile.srcset = project.image.replace('assets/projects/', 'assets/projects/mobile/');
-      picture.appendChild(mobile);
+    if (project.mobileImage) {
+      const source = document.createElement('source');
+      source.media = '(max-width: 767px)'; source.srcset = project.mobileImage;
+      picture.append(source);
     }
     const image = document.createElement('img');
-    image.src = project.image;
-    image.alt = project.name[locale];
-    image.loading = 'lazy';
-    picture.appendChild(image);
-    cover.appendChild(picture);
+    image.src = project.image; image.alt = project.name[locale]; image.loading = 'lazy';
+    picture.append(image); cover.append(picture);
   }
-  const meta = document.createElement('div');
-  meta.className = 'project-card__meta';
-  const name = document.createElement('span');
-  name.className = 'project-card__name';
-  name.textContent = project.name[locale];
-  const type = document.createElement('span');
-  type.className = 'project-card__type';
-  type.textContent = project.type[locale];
-  const info = document.createElement('div');
-  info.className = 'project-card__info';
+  const meta = document.createElement('div'); meta.className = 'project-card__meta';
+  const info = document.createElement('p'); info.className = 'project-card__info';
+  const name = document.createElement('span'); name.textContent = project.name[locale];
+  const type = document.createElement('span'); type.className = 'project-card__type'; type.textContent = project.type[locale];
   info.append(name, type);
-  meta.append(info);
+  const title = document.createElement(IS_PROJECTS_PAGE ? 'h2' : 'h3'); title.className = 'project-card__title'; title.textContent = project.title[locale];
+  const description = document.createElement('p'); description.className = 'project-card__description'; description.textContent = project.description[locale];
+  meta.append(info, title, description);
   if (project.href || project.id === 'juicybet') {
-    const article = document.createElement('a');
-    article.className = 'project-card__link';
-    article.href = project.href || 'https://medium.com/@cryptoblogh2/juicybet-azuro-ecosystem-%D0%BE%D0%B1%D0%B7%D0%BE%D1%80-4-3f84a60ff603';
-    article.textContent = project.href ? (locale === 'en' ? 'Read Case Study' : 'Читать кейс') : (locale === 'en' ? 'Read on Medium' : 'Читать на Medium');
-    if (/^https?:/.test(article.href)) { article.target = '_blank'; article.rel = 'noopener noreferrer'; }
-    article.append(figmaIcon('arrow-case'));
-    meta.append(article);
+    const link = document.createElement('a'); link.className = 'project-card__link';
+    link.href = project.href || 'https://medium.com/@cryptoblogh2/juicybet-azuro-ecosystem-%D0%BE%D0%B1%D0%B7%D0%BE%D1%80-4-3f84a60ff603';
+    link.textContent = project.href ? (locale === 'ru' ? 'Читать кейс' : 'Read case study') : (locale === 'ru' ? 'Читать на Medium' : 'Read on Medium');
+    link.target = '_blank'; link.rel = 'noopener noreferrer'; link.append(figmaIcon('arrow-case')); meta.append(link);
   }
-  outer.append(cover,meta);
-  return outer;
+  outer.append(media, meta); return outer;
+}
+// Video decoding is native; JavaScript only manages visibility and user intent.
+function setupProjectMedia() {
+  const videos = [...$('#project-grid').querySelectorAll('video[data-src]')];
+  if (!videos.length) { cleanupProjectMedia = () => {}; return; }
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const states = videos.map(video => {
+    const id = video.dataset.project;
+    const name = ALL_PROJECTS.find(project => project.id === id).name[locale];
+    const toggle = video.closest('.project-card__media').querySelector('.project-video-toggle');
+    const state = { video, toggle, id, visible: false, manualPlay: false, failed: false };
+    function updateControl() {
+      const playing = !video.paused && !video.ended;
+      toggle.textContent = locale === 'ru' ? (playing ? 'Пауза' : 'Воспроизвести') : (playing ? 'Pause' : 'Play');
+      toggle.setAttribute('aria-label', locale === 'ru' ? `${playing ? 'Приостановить' : 'Воспроизвести'} превью ${name}` : `${playing ? 'Pause' : 'Play'} ${name} preview`);
+    }
+    function sync() {
+      if (state.failed) return;
+      const play = state.visible && !document.hidden && !pausedPreviews.has(id) && (!reducedMotion.matches || state.manualPlay);
+      if (play) {
+        if (!video.hasAttribute('src')) video.src = video.dataset.src;
+        const promise = video.play();
+        if (promise) promise.catch(() => updateControl());
+      } else video.pause();
+      updateControl();
+    }
+    function togglePlayback(event) {
+      event.preventDefault(); event.stopPropagation();
+      if (!video.paused) { pausedPreviews.add(id); state.manualPlay = false; }
+      else { pausedPreviews.delete(id); state.manualPlay = true; }
+      sync();
+    }
+    function failed() { state.failed = true; toggle.hidden = true; video.pause(); }
+    video.addEventListener('play', updateControl); video.addEventListener('pause', updateControl);
+    video.addEventListener('error', failed); toggle.addEventListener('click', togglePlayback);
+    state.sync = sync;
+    state.dispose = () => {
+      video.removeEventListener('play', updateControl); video.removeEventListener('pause', updateControl);
+      video.removeEventListener('error', failed); toggle.removeEventListener('click', togglePlayback);
+      video.pause(); video.removeAttribute('src'); video.load();
+    };
+    updateControl(); return state;
+  });
+  const byVideo = new Map(states.map(state => [state.video, state]));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const state = byVideo.get(entry.target);
+      state.visible = entry.isIntersecting && entry.intersectionRatio >= .1;
+      state.sync();
+    });
+  }, { threshold: [0, .1] });
+  states.forEach(state => observer.observe(state.video));
+  const syncAll = () => states.forEach(state => state.sync());
+  const motionChanged = () => { states.forEach(state => { state.manualPlay = false; }); syncAll(); };
+  document.addEventListener('visibilitychange', syncAll);
+  reducedMotion.addEventListener('change', motionChanged);
+  cleanupProjectMedia = () => {
+    observer.disconnect(); document.removeEventListener('visibilitychange', syncAll);
+    reducedMotion.removeEventListener('change', motionChanged); states.forEach(state => state.dispose());
+  };
+}
+function layoutProjectGrid() {
+  const grid = $('#project-grid');
+  const columns = window.innerWidth >= 1200 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+  const heights = Array(columns).fill(0);
+  [...grid.children].forEach(item => {
+    if (getComputedStyle(item).display === 'none') return;
+    const column = columns === 3 && item.dataset.column ? Number(item.dataset.column) - 1 : heights.indexOf(Math.min(...heights));
+    item.style.gridColumn = column + 1;
+    item.style.gridRowStart = heights[column] + 1;
+    const height = Math.ceil(item.getBoundingClientRect().height);
+    item.style.gridRowEnd = `span ${height}`;
+    heights[column] += height + 32;
+  });
 }
 function renderProjects() {
-  const initialSlide=activeIndex;
-  $('#work-carousel').replaceChildren(...PROJECTS.map(projectCard));
-  requestAnimationFrame(()=>goToSlide(initialSlide, false));
-  $('#mobile-all-projects').replaceChildren(...PROJECTS.map(projectCard));
-  $('#work-carousel').setAttribute('aria-label', COPY[locale].carouselLabel);
-  $('.view-all__count').textContent = PROJECTS.length;
-  updateCarousel();
+  cleanupProjectMedia();
+  const projects = IS_PROJECTS_PAGE ? ALL_PROJECTS : window.matchMedia('(max-width: 767px)').matches ? MOBILE_PROJECTS : PROJECTS;
+  const cards = projects.map(projectCard);
+  if (!IS_PROJECTS_PAGE) {
+    const card = document.createElement('a');
+    card.href = `./projects.html?lang=${locale}`;
+    card.className = 'all-projects-card'; card.dataset.column = '3';
+    const description = document.createElement('span'); description.className = 'all-projects-card__description';
+    description.textContent = locale === 'ru' ? 'Мобильные приложения,\nвеб-сервисы, дизайн-системы\nи эксперименты.' : 'Mobile apps, web platforms,\ndesign systems and experiments.';
+    const label = document.createElement('span'); label.className = 'all-projects-card__label';
+    label.textContent = locale === 'ru' ? 'Посмотреть все проекты' : 'Explore all projects';
+    const count = document.createElement('span'); count.className = 'all-projects-card__count'; count.textContent = ` (${ALL_PROJECTS.length})`; label.append(count);
+    const action = document.createElement('span'); action.className = 'all-projects-card__action';
+    const arrow = document.createElement('img'); arrow.className = 'all-projects-card__arrow';
+    arrow.src = './assets/figma/arrow-all-projects.svg'; arrow.alt = ''; arrow.width = 20; arrow.height = 20;
+    action.append(label, arrow); card.append(description, action); cards.push(card);
+  }
+  $('#project-grid').replaceChildren(...cards);
+  setupProjectMedia();
+  document.querySelector('[data-i18n=menuProjects]').textContent = `${ALL_PROJECTS.length} ${locale === 'ru' ? 'проектов' : 'projects'}`;
+  $('#project-grid').setAttribute('aria-label', IS_PROJECTS_PAGE ? COPY[locale].allProjectsLabel : COPY[locale].projectsLabel);
+  requestAnimationFrame(layoutProjectGrid);
 }
 function renderExperience() {
   const list = $('#experience-list');
@@ -582,66 +801,31 @@ function renderSocialLinks() {
   desktop.append(entry(SETTINGS.email,'mailto:'+SETTINGS.email));
   contact.append(entry(SETTINGS.email,'mailto:'+SETTINGS.email,true));
 }
-function updateViewAll() {
-  const copy = COPY[locale];
-  const all = $('#mobile-all-projects');
-  const region = $('.work__gallery');
-  all.hidden = !showAll;
-  region.classList.toggle('is-expanded', showAll);
-  $('#work-carousel').hidden = showAll;
-  $('.carousel-bottom-row').hidden = false;
-  $('#view-all').setAttribute('aria-expanded', String(showAll));
-  $('#view-all-label').textContent = showAll ? copy.showLess : copy.viewAll;
-  $('.view-all__count').hidden = showAll;
-}
-function updateCarousel() {
-  const carousel = $('#work-carousel');
-  const slides = [...carousel.children];
-  if (!slides.length) return;
-  const left = carousel.scrollLeft;
-  let nearest = 0;
-  let minDistance = Infinity;
-  slides.forEach((slide,index) => {
-    const distance = Math.abs((slide.offsetLeft - slides[0].offsetLeft) - left);
-    if (distance < minDistance) { minDistance = distance; nearest = index; }
-  });
-  activeIndex = nearest;
-  $('#carousel-counter').textContent = String(nearest+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
-  $('#carousel-prev').disabled = nearest === 0;
-  $('#carousel-next').disabled = nearest === slides.length-1;
-}
-function goToSlide(index, smooth = true) {
-  const carousel = $('#work-carousel');
-  const slides = [...carousel.children];
-  index = Math.max(0,Math.min(slides.length-1,index));
-  if (!slides[index]) return;
-  carousel.scrollTo({left:slides[index].offsetLeft-slides[0].offsetLeft, behavior:!smooth || window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  activeIndex=index;
-  $('#carousel-counter').textContent = String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
-  $('#carousel-prev').disabled=index===0;
-  $('#carousel-next').disabled=index===slides.length-1;
-}
 function applyLanguage(nextLocale) {
   locale = nextLocale;
   const copy = COPY[locale];
   document.documentElement.lang = locale;
   document.querySelectorAll('[data-cv]').forEach(link=>{link.href=locale==='en'?'./assets/CV-EN.pdf':'./assets/CV-RU.pdf';});
-  document.title = locale==='en' ? 'Maxim Sitov — Product Designer' : 'Максим Ситов — продуктовый дизайнер';
+  document.title = IS_PROJECTS_PAGE ? `${copy.allProjectsTitle.replace(/\n/g, ' ').replace(/\.$/, '')} — ${locale === 'en' ? 'Maxim Sitov' : 'Максим Ситов'}` : (locale === 'en' ? 'Maxim Sitov — Product Designer' : 'Максим Ситов — продуктовый дизайнер');
+  document.querySelectorAll('[data-home-section]').forEach(link => { link.href = `./index.html?lang=${locale}#${link.dataset.homeSection}`; });
+  if (IS_PROJECTS_PAGE) document.querySelector('meta[name=description]').content = copy.allProjectsDescription.replace(/\n/g, ' ');
   for(const el of document.querySelectorAll('[data-i18n]')) {
     const key = el.dataset.i18n;
     if(key==='experienceTitle' || key==='reviewsTitle') el.innerHTML=copy[key];
     else el.textContent=copy[key];
   }
-  $('#hero-title').textContent=copy.heroTitle;
-  $('#hero-subtitle').textContent=copy.heroSubtitle;
-  $('#hero-background').innerHTML=copy.heroBackground;
-  $('#hero-current').innerHTML=copy.heroCurrent;
-  renderHeroPhotos();
-  const ru=locale==='ru';
-  $('#hero-photos').setAttribute('aria-label',ru?'Фотографии Максима. Нажмите, чтобы раскрыть.':'Photos of Max. Press to expand.');
-  $('#lightbox-close').setAttribute('aria-label',ru?'Закрыть фото':'Close photo');
-  $('#lightbox-prev').setAttribute('aria-label',ru?'Предыдущее фото':'Previous photo');
-  $('#lightbox-next').setAttribute('aria-label',ru?'Следующее фото':'Next photo');
+  if (!IS_PROJECTS_PAGE) {
+    const ru = locale === 'ru';
+    $('#hero-title').textContent=copy.heroTitle;
+    $('#hero-subtitle').textContent=copy.heroSubtitle;
+    $('#hero-background').innerHTML=copy.heroBackground;
+    $('#hero-current').innerHTML=copy.heroCurrent;
+    renderHeroPhotos();
+    $('#hero-photos').setAttribute('aria-label',ru?'Фотографии Максима. Нажмите, чтобы раскрыть.':'Photos of Max. Press to expand.');
+    $('#lightbox-close').setAttribute('aria-label',ru?'Закрыть фото':'Close photo');
+    $('#lightbox-prev').setAttribute('aria-label',ru?'Предыдущее фото':'Previous photo');
+    $('#lightbox-next').setAttribute('aria-label',ru?'Следующее фото':'Next photo');
+  }
   for(const btn of [$('#lang-toggle'),$('#lang-toggle-mobile')]) {
     btn.textContent=locale.toUpperCase();
     btn.setAttribute('aria-label',locale==='en'?'Switch to Russian':'Переключить на английский');
@@ -649,9 +833,8 @@ function applyLanguage(nextLocale) {
   }
   const menuOpen=$('#menu-toggle').getAttribute('aria-expanded')==='true';
   $('#menu-toggle').setAttribute('aria-label',locale==='en'?(menuOpen?'Close menu':'Open menu'):(menuOpen?'Закрыть меню':'Открыть меню'));
-  $('#carousel-prev').setAttribute('aria-label',copy.prevProject);
-  $('#carousel-next').setAttribute('aria-label',copy.nextProject);
-  renderProjects();renderExperience();renderReviews();updateViewAll();
+  renderProjects();
+  if (!IS_PROJECTS_PAGE) { renderExperience(); renderReviews(); }
   document.dispatchEvent(new Event('languagechange'));
   try { localStorage.setItem('portfolio-lang',locale); } catch(e) {}
   try { const u=new URL(location.href);u.searchParams.set('lang',locale);history.replaceState(null,'',u); } catch(e) {}
@@ -659,15 +842,12 @@ function applyLanguage(nextLocale) {
 function setup() {
   $('#year').textContent=String(new Date().getFullYear());
   renderSocialLinks();
-  setupHeroPhotos();
+  if (!IS_PROJECTS_PAGE) setupHeroPhotos();
   $('#lang-toggle').addEventListener('click',()=>applyLanguage(locale==='en'?'ru':'en'));
   $('#lang-toggle-mobile').addEventListener('click',()=>applyLanguage(locale==='en'?'ru':'en'));
-  $('#view-all').addEventListener('click',()=>{showAll=!showAll;updateViewAll();});
-  $('#carousel-prev').addEventListener('click',()=>goToSlide(activeIndex-1));
-  $('#carousel-next').addEventListener('click',()=>goToSlide(activeIndex+1));
-  let raf=false;
-  $('#work-carousel').addEventListener('scroll',()=>{if(!raf){raf=true;requestAnimationFrame(()=>{updateCarousel();raf=false;});}},{passive:true});
-  $('#work-carousel').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goToSlide(activeIndex+1);}else if(e.key==='ArrowLeft'){e.preventDefault();goToSlide(activeIndex-1);}});
+  const gridObserver = new ResizeObserver(() => requestAnimationFrame(layoutProjectGrid));
+  gridObserver.observe($('#project-grid'));
+  document.fonts.ready.then(layoutProjectGrid);
   const menu=$('#menu-toggle');
   const mobileNav=$('#mobile-nav');
   let menuScrollY=0;
@@ -693,9 +873,9 @@ function setup() {
       else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
     }
   });
-  window.matchMedia('(min-width:768px)').addEventListener('change',e=>{if(e.matches)setMenu(false);});
+  window.matchMedia('(min-width:768px)').addEventListener('change',e=>{if(e.matches)setMenu(false);if(!IS_PROJECTS_PAGE)renderProjects();});
   applyLanguage(locale);
-  let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>goToSlide(activeIndex,false),100);},{passive:true});
+  window.addEventListener('resize', layoutProjectGrid, {passive:true});
 }
 if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup);
 else setup();

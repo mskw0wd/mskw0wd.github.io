@@ -36,3 +36,19 @@ At 1920px: expanded photo positions x560/696/832/968/1104, each 124px wide; Hero
 - At 2560px the carousel runs from x0 to x2545 (the full client width); document scroll width is also 2545. Other content keeps its existing maximum width.
 - Mobile menu now matches Figma `321:2096`: theme pair on the left, EN and close on the right, titles on the left with hints on the right, About me replaces the obsolete CV row. Original menu SVGs downloaded locally. Dark arrow/close colors use semantic icon tokens.
 - Mobile menu checked at 402 × 874 in Light/Dark and EN/RU; no page overflow.
+
+## Superseded by grid verification — 12 December 2026
+
+The carousel behavior above is historical. Current selected work uses the supplied grid and a nine-project modal catalog. See `../design-qa.md` for current visual and functional evidence.
+
+## All-projects navigation — 12 December 2026
+
+The former catalog dialog is superseded by `projects.html`, sharing the same cards and theme/language behavior. Current validation is in `../design-qa.md`.
+
+## Preview formats and mobile grid — 13 December 2026
+
+Three exact cover ratios, refreshed catalog card, three homepage projects on phones, full nine-project catalog and complete mobile header links verified. See `../design-qa.md` and `grid-formats/verification.json`.
+
+## Animated previews — 13 December 2026
+
+Coinask first left/tall and FATRA second right/wide, real native playback, pause/resume, offscreen pause, localized content, mobile selection Coinask/FATRA/ICTools and nine-project catalog verified. Current evidence: `../design-qa.md` and `animated-previews/verification.json`.

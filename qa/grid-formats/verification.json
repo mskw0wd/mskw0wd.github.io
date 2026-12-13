@@ -1,0 +1,168 @@
+{
+  "desktop": {
+    "cta": {
+      "height": 250.25,
+      "width": 445.34375,
+      "x": 1207.15625,
+      "y": 2174
+    },
+    "grid": {
+      "height": 1499,
+      "width": 1400,
+      "x": 252.5,
+      "y": 1086
+    },
+    "lang": "ru",
+    "width": 1920
+  },
+  "responsive": [
+    {
+      "cta": {
+        "height": 252.921875,
+        "overflow": false,
+        "ratioError": 0.006913716814153759,
+        "width": 450.09375
+      },
+      "gridHeight": 2214,
+      "overflow": false,
+      "ratioErrors": [
+        0,
+        0.006913716814153759,
+        0.011338495575273557,
+        0.011338495575273557,
+        0.011338495575273557,
+        0.006913716814153759,
+        0.006913716814153759
+      ],
+      "visible": [
+        "quivar",
+        "coinask",
+        "ictools",
+        "fatra",
+        "vprognoze-web",
+        "tribe",
+        "element360"
+      ],
+      "visibleBottom": 2213.921875,
+      "width": 1024
+    },
+    {
+      "cta": {
+        "height": 186.390625,
+        "overflow": false,
+        "ratioError": 0.00013827433627966457,
+        "width": 331.6875
+      },
+      "gridHeight": 1884,
+      "overflow": false,
+      "ratioErrors": [
+        0,
+        0.008918694690265738,
+        0.013689159292027853,
+        0.011476769911496376,
+        0.013689159292027853,
+        0.00013827433627966457,
+        0.008918694690265738
+      ],
+      "visible": [
+        "quivar",
+        "coinask",
+        "ictools",
+        "fatra",
+        "vprognoze-web",
+        "tribe",
+        "element360"
+      ],
+      "visibleBottom": 1883.390625,
+      "width": 768
+    },
+    {
+      "cta": {
+        "height": 395.609375,
+        "overflow": false,
+        "ratioError": 0.0012444690265738243,
+        "width": 704
+      },
+      "gridHeight": 3063,
+      "overflow": false,
+      "ratioErrors": [
+        0,
+        0.0012444690265738243,
+        0.009540929203581072
+      ],
+      "visible": [
+        "quivar",
+        "coinask",
+        "ictools"
+      ],
+      "visibleBottom": 3062.609375,
+      "width": 767
+    },
+    {
+      "cta": {
+        "height": 190.5,
+        "overflow": false,
+        "ratioError": 0,
+        "width": 339
+      },
+      "gridHeight": 1872,
+      "overflow": false,
+      "ratioErrors": [
+        0,
+        0,
+        0
+      ],
+      "visible": [
+        "quivar",
+        "coinask",
+        "ictools"
+      ],
+      "visibleBottom": 1871.5,
+      "width": 402
+    },
+    {
+      "cta": {
+        "height": 175.3125,
+        "overflow": false,
+        "ratioError": 0.014933628318573255,
+        "width": 312
+      },
+      "gridHeight": 1792,
+      "overflow": false,
+      "ratioErrors": [
+        0,
+        0.014933628318573255,
+        0.005116150442461276
+      ],
+      "visible": [
+        "quivar",
+        "coinask",
+        "ictools"
+      ],
+      "visibleBottom": 1791.3125,
+      "width": 375
+    },
+    {
+      "cta": {
+        "height": 144.40625,
+        "overflow": false,
+        "ratioError": 0.014103982300895268,
+        "width": 257
+      },
+      "gridHeight": 1679,
+      "overflow": false,
+      "ratioErrors": [
+        0,
+        0.014103982300895268,
+        0.014380530973426175
+      ],
+      "visible": [
+        "quivar",
+        "coinask",
+        "ictools"
+      ],
+      "visibleBottom": 1678.40625,
+      "width": 320
+    }
+  ]
+}

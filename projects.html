@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fcfcfc" />
+  <meta name="description" content="Mobile apps, web platforms and tools for teams. Different industries, user needs and levels of complexity." />
+  <link rel="icon" href="data:," />
+  <title>Interfaces shaped by what people do — Maxim Sitov</title>
+  <script src="./theme.js?v=20261213-coinask-v2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css?v=20261213-coinask-v2" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-coinask-v2" />
+  <script src="./script.js?v=20261213-coinask-v2" defer></script>
+</head>
+<body data-page="projects">
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+  <div class="site">
+    <header class="site-header site-header--projects" id="top">
+      <div class="site-header__social" id="social-links" aria-label="Social links"></div>
+      <a class="site-header__home" href="./index.html#work" data-home-section="work" data-i18n="navHome">Home</a>
+      <a class="mobile-logo" href="mailto:sitov.maxim@gmail.com">sitov.maxim@gmail.com</a>
+      <div class="theme-switch theme-switch--mobile-menu" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false"><img src="./assets/figma/moon.svg" width="20" height="20" alt="" /></button>
+        <button type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="true"><img src="./assets/figma/sun.svg" width="20" height="20" alt="" /></button>
+      </div>
+      <nav class="site-header__nav" aria-label="Primary navigation">
+        <a class="nav-link" data-cv data-i18n="navCv" href="./assets/CV-EN.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf">CV</a>
+        <a class="nav-link" href="./index.html#about" data-home-section="about" data-i18n="navAbout">About</a>
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to Russian">EN</button>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false"><img src="./assets/figma/moon.svg" width="20" height="20" alt="" /></button>
+          <button type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="true"><img src="./assets/figma/sun.svg" width="20" height="20" alt="" /></button>
+        </div>
+      </nav>
+      <div class="mobile-actions">
+        <button class="lang-toggle lang-toggle--mobile" type="button" id="lang-toggle-mobile" aria-label="Switch to Russian">EN</button>
+        <button class="theme-toggle-mobile" type="button" data-theme-toggle aria-label="Dark theme"><img src="./assets/figma/moon.svg" width="20" height="20" alt="" /></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+          <img class="menu-icon" src="./assets/menu.svg" width="26" height="18" alt="" /><img class="close-icon" src="./assets/figma/close-menu.svg" width="48" height="48" alt="" />
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="mobile-nav__content">
+        <div class="mobile-nav__primary">
+          <a href="#work"><span data-i18n="allProjectsLabel">All projects</span><span class="menu-hint" data-i18n="menuProjects">9 projects</span></a>
+          <a href="./index.html#experience" data-home-section="experience"><span data-i18n="navExperience">Experience</span><span class="menu-hint" data-i18n="menuYears">10+ years</span></a>
+          <a href="./index.html#about" data-home-section="about"><span data-i18n="menuAbout">About me</span><span class="menu-hint" data-i18n="menuAboutHint">A little more</span></a>
+        </div>
+        <div class="mobile-nav__social" id="mobile-social-links"></div>
+        <div class="mobile-nav__contact"><p class="menu-hint" data-i18n="letsTalk">Let's talk.</p><div id="mobile-contact-links"></div></div>
+      </div>
+    </nav>
+
+    <main id="main" class="projects-page">
+      <section id="work" aria-labelledby="projects-title">
+        <div class="projects-intro">
+          <h1 class="projects-intro__title" id="projects-title" data-i18n="allProjectsTitle">Interfaces shaped by<br />what people do.</h1>
+          <p class="projects-intro__description" data-i18n="allProjectsDescription">Mobile apps, web platforms and tools for teams.<br />Different industries, user needs and levels of complexity.</p>
+        </div>
+        <div class="project-grid" id="project-grid" aria-label="All projects"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p data-i18n="footerCredit">Designed and built by me</p>
+      <div><span>© <span id="year"></span> Max Sitov</span><img src="./assets/figma/dot.svg" width="2" height="2" alt="" /><span data-i18n="footerUpdated">Last updated 13 Dec 2026</span></div>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,8 +1,54 @@
 # Maxim Sitov — Portfolio
 
+## Publication — 13 December 2026
+
+Production domain: https://mxstv.work. GitHub Pages publishes the root of `main` in `mskw0wd/mskw0wd.github.io`. The Netlify deployment notes below describe the historical setup.
+
+## Coinask updated source — 13 December 2026
+
+The active Coinask source is `assets/projects/videos/coinask-preview-v2.mp4`, byte-identical to the updated user file: 1,003,423 bytes, 1080 × 1620, 60 FPS, 12.2 seconds. It was copied without re-encoding. Its first-frame poster is `assets/projects/posters/coinask-v2.jpg`. Bilingual copy is unchanged pending discussion.
+
 Existing static HTML/CSS/JavaScript site. No framework, runtime packages, or build step.
 
-## Homepage redesign — 1 December 2026
+## FATRA original quality and hover controls — 13 December 2026
+
+FATRA now uses `assets/projects/videos/fatra-original.mp4`, an exact byte-for-byte copy of the user's 1920 × 1440 source (19,358,159 bytes), with no re-encoding. Its card uses the new 4:3 landscape format (452 × 339) on both pages and all breakpoints. The poster was regenerated at the full native resolution. Earlier optimized-file notes below are historical.
+
+Pause/play buttons are hidden by default and appear on media hover or keyboard focus. Touching a preview focuses its media group to reveal the control. Coinask's current title and description are unchanged pending copy discussion.
+
+## Animated previews — 13 December 2026 (historical)
+
+Coinask is the first left/tall card; FATRA is the second right/wide card. Tribe moves to the top middle and QuivAR to the second left slot, preserving all seven selected projects and all nine catalog entries. Project metadata and bilingual case copy travel with their project.
+
+Source MP4s remain in the workspace root. Runtime files are under `assets/projects/videos`; posters are under `assets/projects/posters`. Coinask is the original 1,014,840-byte web MP4. FATRA is optimized from 19,358,159 bytes to 2,103,904 bytes at 960 × 720, with the original 36.8-second timeline and full 4:3 frame. The wide slot uses contain fitting with a white background.
+
+`setupProjectMedia` loads/plays previews when visible, pauses them offscreen or in a hidden document, provides pause/play controls, and leaves posters until explicitly played when reduced motion is requested. Rebuilding the grid on language/breakpoint changes disposes old media and observers. Manual pause intent survives these same-page rebuilds. Videos are silent, looped and inline.
+
+On the mobile homepage the three cards are explicitly ordered Coinask, FATRA, ICTools. The full catalog retains nine. See `content/preview-formats.md`, `content/project-copy.md` and `design-qa.md`.
+
+## Preview formats — 13 December 2026
+
+The three Preview variants are fixed ratios: 452 × 678, 452 × 516 and 452 × 254. Each project selects `coverFormat` from the shared `COVER_FORMATS` definition. Image slots retain their ratio at all breakpoints. The all-projects card uses the wide ratio, 15px description, bottom action row and the original 20px Figma arrow.
+
+On the homepage below 768px, only Coinask, FATRA and ICTools are rendered, followed directly by the all-projects link. Hidden cards do not allocate masonry rows. The separate catalog always shows all nine projects. Approved 32px grid gaps remain. See `content/preview-formats.md` for export sizes and assignments, and `qa/grid-formats/verification.json` for measured ratios and responsive results.
+
+The catalog mobile header displays the full email, Home link and menu in one row on narrow screens. Language/theme controls remain available in the menu. They were checked at 320px with no text clipping or overlap.
+
+## All-projects page — 12 December 2026
+
+The homepage catalog card is a normal link to `projects.html?lang=ru|en`. Both pages share `script.js`, cards, theme and language settings. The catalog has its own H1, bilingual introduction and all nine projects in the same masonry composition. Its header offers a return to the homepage; mobile About/Experience links also return to the corresponding homepage section. Direct loading and browser Back work normally. The former catalog dialog and its styles/handlers were removed.
+
+Figma source: `VuiGUGfvO27ovUKclY1731`, frame `559:8923`; current introduction alignment was confirmed from `570:9799`. Existing approved spacing is shared: 32px between cards/columns, 12px below project metadata, 8px below case titles. Review evidence is in `qa/all-projects` and `design-qa.md`.
+
+## Portfolio grid — 12 December 2026
+
+Selected work uses the supplied three-column composition, two columns on tablets and one on phones. On phones the homepage shows the approved Coinask, FATRA and ICTools selection plus the all-projects card; the catalog still shows all nine. The seven selected projects are QuivAR, Coinask, ICTools, FATRA, Vprognoze, Tribe and Element360. All-projects navigates to `projects.html`, a standalone page with nine distinct projects, including ReachGoals and JuicyBet. Vprognoze web and mobile are one project; the mobile cover remains available through the responsive picture.
+
+Editable copy lives in `script.js`; `content/project-copy.json` and `content/project-copy.md` are review snapshots. `content/project-sources.md` records provenance and confirmed scope. Types remain English in both locales. No outcome metrics or case-study URLs have been invented.
+
+Local preview: `http://127.0.0.1:8765/?lang=ru#work`; all projects: `http://127.0.0.1:8765/projects.html?lang=ru`. See `design-qa.md` for current validation. The notes below describe the previous carousel baseline and are retained as history.
+
+## Homepage redesign — 1 December 2026 (historical)
 
 Work branch: `feature/homepage-redesign`. Do not merge or publish to mxstv.work without approval.
 

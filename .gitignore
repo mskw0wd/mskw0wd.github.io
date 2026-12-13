@@ -2,3 +2,13 @@
 node_modules/
 qa/screenshots/
 homepage-redesign-preview.zip
+
+# Local visual review captures
+qa/**/*.jpg
+qa/**/*.png
+
+# Superseded preview assets retained locally
+assets/projects/videos/coinask-preview.mp4
+assets/projects/videos/fatra-preview.mp4
+assets/projects/posters/coinask.jpg
+assets/projects/posters/fatra.jpg

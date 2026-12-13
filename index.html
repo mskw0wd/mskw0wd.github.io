@@ -7,13 +7,13 @@
   <meta name="description" content="Maxim Sitov — Product Designer with 10+ years of experience designing complex digital products." />
   <link rel="icon" href="data:," />
   <title>Maxim Sitov — Product Designer</title>
-  <script src="./theme.js?v=20261201-review"></script>
+  <script src="./theme.js?v=20261213-coinask-v2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./tokens.css?v=20261201-review" />
-  <link rel="stylesheet" href="./styles.css?v=20261201-review" />
-  <script src="./script.js?v=20261201-review" defer></script>
+  <link rel="stylesheet" href="./tokens.css?v=20261213-coinask-v2" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-coinask-v2" />
+  <script src="./script.js?v=20261213-coinask-v2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
@@ -46,7 +46,7 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
       <div class="mobile-nav__content">
         <div class="mobile-nav__primary">
-          <a href="#work"><span data-i18n="navWork">Selected Work</span><span class="menu-hint" data-i18n="menuProjects">8 projects</span></a>
+          <a href="#work"><span data-i18n="navWork">Selected Work</span><span class="menu-hint" data-i18n="menuProjects">9 projects</span></a>
           <a href="#experience"><span data-i18n="navExperience">Experience</span><span class="menu-hint" data-i18n="menuYears">10+ years</span></a>
           <a href="#about"><span data-i18n="menuAbout">About me</span><span class="menu-hint" data-i18n="menuAboutHint">A little more</span></a>
         </div>
@@ -79,16 +79,7 @@
           <h2 class="section-heading__title" id="work-title" data-i18n="workTitle">Selected Work</h2>
           <p class="section-heading__subtitle" data-i18n="workSubtitle">Shipped products, early concepts, and design explorations across different industries.</p>
         </div>
-        <div class="work__gallery">
-          <div class="work-carousel" id="work-carousel" tabindex="0" aria-label="Swipe through selected projects"></div>
-          <div class="carousel-bottom-row">
-            <button type="button" id="carousel-prev" aria-label="Previous project" class="carousel-arrow"><img src="./assets/left.svg" width="24" height="24" alt="" /></button>
-            <button id="view-all" class="view-all" type="button" aria-expanded="false" aria-controls="mobile-all-projects"><span id="view-all-label">Show all projects</span><span class="view-all__count">8</span></button>
-            <button type="button" id="carousel-next" aria-label="Next project" class="carousel-arrow"><img src="./assets/right.svg" width="24" height="24" alt="" /></button>
-          </div>
-          <span id="carousel-counter" class="sr-only" aria-live="polite"></span>
-          <div id="mobile-all-projects" class="mobile-all-projects" hidden></div>
-        </div>
+        <div class="project-grid" id="project-grid" aria-label="Selected projects"></div>
       </section>
 
       <section class="experience section" id="experience" aria-labelledby="experience-title">
@@ -114,7 +105,7 @@
 
     <footer class="site-footer">
       <p data-i18n="footerCredit">Designed and built by me</p>
-      <div><span>© <span id="year"></span> Max Sitov</span><img src="./assets/figma/dot.svg" width="2" height="2" alt="" /><span data-i18n="footerUpdated">Last updated 1 Dec 2026</span></div>
+      <div><span>© <span id="year"></span> Max Sitov</span><img src="./assets/figma/dot.svg" width="2" height="2" alt="" /><span data-i18n="footerUpdated">Last updated 13 Dec 2026</span></div>
     </footer>
   </div>
   <dialog class="lightbox" id="photo-lightbox" aria-labelledby="lightbox-caption">
