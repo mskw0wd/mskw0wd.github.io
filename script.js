@@ -22,7 +22,7 @@ const COVER_FORMATS = Object.freeze({
   tall: { width: 452, height: 678 },
   medium: { width: 452, height: 516 },
   wide: { width: 452, height: 254 },
-  landscape: { width: 452, height: 339 }
+  landscape: { width: 480, height: 316 }
 });
 const PROJECTS = [
   {
@@ -148,7 +148,7 @@ const PROJECTS = [
   {
     "id": "fatra",
     "href": "",
-    "image": "assets/projects/posters/fatra-original.jpg",
+    "image": "assets/projects/posters/fatra-v2.jpg",
     "name": {
       "ru": "FATRA",
       "en": "FATRA"
@@ -167,9 +167,9 @@ const PROJECTS = [
     },
     "column": 3,
     "coverFormat": "landscape",
-    "video": "assets/projects/videos/fatra-original.mp4",
+    "video": "assets/projects/videos/fatra-preview-v2.mp4",
     "videoWidth": 1920,
-    "videoHeight": 1440,
+    "videoHeight": 1264,
     "videoBackground": "#ffffff"
   },
   {

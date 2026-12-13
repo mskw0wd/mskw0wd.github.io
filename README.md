@@ -1,5 +1,9 @@
 # Maxim Sitov — Portfolio
 
+## FATRA preview update — 13 December 2026
+
+Current local FATRA uses `fatra-preview-v2.mp4`, 1920 × 1264, 36.8 seconds, copied without re-encoding. Its card now matches the exact 120:79 video ratio. The user approved synchronizing this replacement to GitHub. Netlify publication remains stopped. Earlier 4:3/original-file notes below are historical.
+
 ## Publication — 13 December 2026
 
 Production domain: https://mxstv.work is currently served by the existing Netlify project `mskw0w` using manual deployments. Source is synchronized to `main` and `feature/homepage-redesign` in `mskw0wd/mskw0wd.github.io`. GitHub Pages also builds `main`, but current domain DNS points to Netlify; pushing Git alone does not update the domain. Publish the exact runtime files from the Git snapshot to the existing Netlify project. This routing was rechecked on 13 December 2026.

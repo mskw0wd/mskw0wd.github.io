@@ -30,3 +30,9 @@ Native media playback, offscreen pause, card positioning, localization and catal
 - Preview controls hidden at widths below 768 px and for primary non-hover/coarse input; mouse hover reveal gated to hover/fine input.
 - Browser at 530 CSS px: clicking preview and PageDown left the container unfocused with outline none, no tabindex, button display none, video playing. At 1230 CSS px, button display block; keyboard focus reveals opacity 1.
 - JavaScript syntax and Git whitespace checks passed. Actual iPhone Safari touch scrolling remains a physical-device check; the reported force-focus handler is removed.
+
+## Local FATRA replacement — 13 December 2026
+
+- New source copied byte-identically as `assets/projects/videos/fatra-preview-v2.mp4`, 19,469,167 bytes, 1920 × 1264, 30 FPS, 36.8 seconds. Full-resolution first-frame poster regenerated.
+- Browser confirmed new local URL, native 1920 × 1264, duration 36.8, readyState 4, paused false and advancing currentTime with no media error. Card measured 468 × 308.09375 CSS px, matching ratio 480 / 316 (120:79). Mobile pause button remains display none.
+- Updated both shared project data and catalog snapshot. Syntax/whitespace checks passed. No commit, push or deployment performed for this replacement, per user request.

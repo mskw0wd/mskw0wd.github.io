@@ -13,8 +13,8 @@
       "height": 254
     },
     "landscape": {
-      "width": 452,
-      "height": 339
+      "width": 480,
+      "height": 316
     }
   },
   "selected": [
@@ -141,7 +141,7 @@
     {
       "id": "fatra",
       "href": "",
-      "image": "assets/projects/posters/fatra-original.jpg",
+      "image": "assets/projects/posters/fatra-v2.jpg",
       "name": {
         "ru": "FATRA",
         "en": "FATRA"
@@ -160,9 +160,9 @@
       },
       "column": 3,
       "coverFormat": "landscape",
-      "video": "assets/projects/videos/fatra-original.mp4",
+      "video": "assets/projects/videos/fatra-preview-v2.mp4",
       "videoWidth": 1920,
-      "videoHeight": 1440,
+      "videoHeight": 1264,
       "videoBackground": "#ffffff"
     },
     {
