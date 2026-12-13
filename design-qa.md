@@ -23,3 +23,10 @@ Native media playback, offscreen pause, card positioning, localization and catal
 - Live browser confirmed the new URL, duration 12.2 s, native 1080 × 1620, readyState 4, paused false, advancing currentTime, no media error.
 - FATRA rechecked on screen: original source, native 1920 × 1440, readyState 4, playing without error, cover ratio 452 / 339.
 - Shared renderer updates both homepage and catalog. Coinask bilingual copy remains unchanged. JavaScript syntax and Git whitespace checks passed.
+
+## Mobile preview focus fix — 13 December 2026
+
+- Removed media-container tabindex and the touch pointerdown handler that prevented default scrolling and forced focus, producing the reported outline. Desktop keyboard focus now targets the button itself.
+- Preview controls hidden at widths below 768 px and for primary non-hover/coarse input; mouse hover reveal gated to hover/fine input.
+- Browser at 530 CSS px: clicking preview and PageDown left the container unfocused with outline none, no tabindex, button display none, video playing. At 1230 CSS px, button display block; keyboard focus reveals opacity 1.
+- JavaScript syntax and Git whitespace checks passed. Actual iPhone Safari touch scrolling remains a physical-device check; the reported force-focus handler is removed.

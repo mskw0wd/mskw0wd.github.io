@@ -14,7 +14,7 @@ Existing static HTML/CSS/JavaScript site. No framework, runtime packages, or bui
 
 FATRA now uses `assets/projects/videos/fatra-original.mp4`, an exact byte-for-byte copy of the user's 1920 × 1440 source (19,358,159 bytes), with no re-encoding. Its card uses the new 4:3 landscape format (452 × 339) on both pages and all breakpoints. The poster was regenerated at the full native resolution. Earlier optimized-file notes below are historical.
 
-Pause/play buttons are hidden by default and appear on media hover or keyboard focus. Touching a preview focuses its media group to reveal the control. Coinask's current title and description are unchanged pending copy discussion.
+Pause/play buttons are hidden by default and appear on media hover or keyboard focus. Mobile/touch previews have no pause control and never force focus when scrolling; desktop keyboard focus remains on the control itself. Coinask's current title and description are unchanged pending copy discussion.
 
 ## Animated previews — 13 December 2026 (historical)
 

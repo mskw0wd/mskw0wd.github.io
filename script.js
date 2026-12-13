@@ -542,13 +542,8 @@ function projectCard(project) {
   let media = cover;
   if (project.video) {
     media = document.createElement('div'); media.className = 'project-card__media';
-    media.tabIndex = 0; media.setAttribute('role', 'group');
+    media.setAttribute('role', 'group');
     media.setAttribute('aria-label', (locale === 'ru' ? 'Превью ' : 'Preview: ') + project.name[locale]);
-    media.addEventListener('pointerdown', event => {
-      if (event.pointerType !== 'mouse' && !event.target.closest('button')) {
-        event.preventDefault(); media.focus({preventScroll:true});
-      }
-    });
     const video = document.createElement('video'); video.className = 'project-card__video';
     video.dataset.src = project.video; video.dataset.project = project.id;
     video.poster = project.image; video.width = project.videoWidth; video.height = project.videoHeight;
