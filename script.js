@@ -42,8 +42,8 @@ const PROJECTS = [
       "en": "A clearer picture of a crypto portfolio"
     },
     "description": {
-      "ru": "Портфельная аналитика: состав активов, диверсификация, риски и неиспользуемый капитал.",
-      "en": "Portfolio analytics covering asset allocation, diversification, risk and idle capital."
+      "ru": "Состав, риски и диверсификация портфеля.",
+      "en": "Asset allocation, diversification and risk."
     },
     "column": 1,
     "coverFormat": "tall",
@@ -53,27 +53,32 @@ const PROJECTS = [
     "videoBackground": "#f5f5f5"
   },
   {
-    "id": "tribe",
-    "href": "",
-    "image": "assets/projects/Tribe.png",
+    "id": "fatra",
+    "href": "./fatra.html",
+    "image": "assets/projects/posters/fatra-v3.jpg",
     "name": {
-      "ru": "Tribe",
-      "en": "Tribe"
+      "ru": "Fatra",
+      "en": "Fatra"
     },
     "type": {
-      "ru": "Community / UI Concept",
-      "en": "Community / UI Concept"
+      "ru": "Fintech / Web Design",
+      "en": "Fintech / Web Design"
     },
     "title": {
-      "ru": "Новый взгляд на интерфейс сообществ",
-      "en": "Rethinking the community interface"
+      "ru": "Финансовая сложность простым языком.",
+      "en": "Making complex finance accessible."
     },
     "description": {
-      "ru": "Концепт обновления ленты, навигации и брендинга сообществ в светлой и тёмной темах.",
-      "en": "A UI refresh concept for community feeds, navigation and branding in light and dark themes."
+      "ru": "Новая структура и визуальный язык сайта.",
+      "en": "A new website structure and visual language."
     },
     "column": 2,
-    "coverFormat": "wide"
+    "coverFormat": "landscape",
+    "video": "assets/projects/videos/fatra-preview-v3-1920.mp4",
+    "videoCompact": "assets/projects/videos/fatra-preview-v3-960.mp4",
+    "videoWidth": 1920,
+    "videoHeight": 1264,
+    "videoBackground": "#ffffff"
   },
   {
     "id": "ictools",
@@ -86,14 +91,14 @@ const PROJECTS = [
       "en": "B2B / Production Tools"
     },
     "href": "",
-    "image": "assets/projects/ICTools.png",
+    "image": "assets/projects/ICTools-v2.webp",
     "title": {
       "ru": "Задачи, версии и публикация в одном процессе",
       "en": "Connecting tasks, versions and publishing"
     },
     "description": {
-      "ru": "Инструменты для художников: подготовка сцен, проверка качества и передача ассетов команде.",
-      "en": "Tools for artists to prepare scenes, run quality checks and publish assets for their team."
+      "ru": "Подготовка, проверка и передача ассетов.",
+      "en": "Scene prep, quality checks and publishing."
     },
     "column": 3,
     "coverFormat": "medium"
@@ -115,8 +120,8 @@ const PROJECTS = [
       "en": "Augmented reality for archery practice"
     },
     "description": {
-      "ru": "Сканирование мишеней, анализ выстрелов и результаты тренировок в мобильном приложении.",
-      "en": "A mobile app for target scanning, shot analysis and tracking practice results."
+      "ru": "Сканер мишеней и анализ выстрелов.",
+      "en": "Target scanning and shot analysis."
     },
     "column": 1,
     "coverFormat": "medium"
@@ -132,46 +137,41 @@ const PROJECTS = [
       "en": "Sports / Web & Mobile"
     },
     "href": "",
-    "image": "assets/projects/VPROGNOZE - Web.png",
+    "image": "assets/projects/VPROGNOZE-Web-v3.webp",
     "title": {
       "ru": "Спортивные прогнозы и статистика авторов",
       "en": "Sports predictions and forecaster statistics"
     },
     "description": {
-      "ru": "Веб- и мобильные интерфейсы: лента прогнозов, профили и показатели авторов.",
-      "en": "Web and mobile interfaces for prediction feeds, profiles and forecaster statistics."
+      "ru": "Лента прогнозов, профили и показатели.",
+      "en": "Prediction feeds, profiles and statistics."
     },
     "column": 2,
     "mobileImage": "assets/projects/VP - Mobile.png",
     "coverFormat": "medium"
   },
   {
-    "id": "fatra",
-    "href": "./fatra.html",
-    "image": "assets/projects/posters/fatra-v3.jpg",
+    "id": "tribe",
+    "href": "",
+    "image": "assets/projects/Tribe.png",
     "name": {
-      "ru": "FATRA",
-      "en": "FATRA"
+      "ru": "Tribe",
+      "en": "Tribe"
     },
     "type": {
-      "ru": "Fintech / Web Design",
-      "en": "Fintech / Web Design"
+      "ru": "Community / UI Concept",
+      "en": "Community / UI Concept"
     },
     "title": {
-      "ru": "Как объяснить сложную инвестиционную модель",
-      "en": "Making a complex investment model easier to understand"
+      "ru": "Новый взгляд на интерфейс сообществ",
+      "en": "Rethinking the community interface"
     },
     "description": {
-      "ru": "Сайт токенизированной кредитной платформы в GCC: модель финансирования бизнеса и информация для инвесторов.",
-      "en": "A website for a tokenized SME credit platform in the GCC, explaining its model and investor offering."
+      "ru": "Лента, навигация и брендинг сообществ.",
+      "en": "Community feeds, navigation and branding."
     },
     "column": 3,
-    "coverFormat": "landscape",
-    "video": "assets/projects/videos/fatra-preview-v3-1920.mp4",
-    "videoCompact": "assets/projects/videos/fatra-preview-v3-960.mp4",
-    "videoWidth": 1920,
-    "videoHeight": 1264,
-    "videoBackground": "#ffffff"
+    "coverFormat": "wide"
   },
   {
     "id": "element360",
@@ -190,8 +190,8 @@ const PROJECTS = [
       "en": "Property in its neighbourhood context"
     },
     "description": {
-      "ru": "Сайт недвижимости в Дубае: объекты, инфраструктура и особенности района.",
-      "en": "A Dubai real estate website presenting properties, local amenities and neighbourhood details."
+      "ru": "Объекты и инфраструктура районов Дубая.",
+      "en": "Dubai properties and local amenities."
     },
     "column": 2,
     "coverFormat": "wide"
@@ -237,8 +237,8 @@ const ARCHIVE_PROJECTS = [
       "en": "Betting in Web3"
     },
     "description": {
-      "ru": "Интерфейс платформы ставок в экосистеме Web3.",
-      "en": "A betting platform interface for the Web3 ecosystem."
+      "ru": "Интерфейс платформы для ставок.",
+      "en": "A betting platform interface."
     },
     "coverFormat": "wide"
   }
@@ -541,8 +541,7 @@ function projectCard(project) {
   const format = COVER_FORMATS[project.coverFormat];
   outer.dataset.coverFormat = project.coverFormat;
   outer.style.setProperty('--cover-ratio', `${format.width} / ${format.height}`);
-  const cover = document.createElement(project.href ? 'a' : 'div');
-  if (project.href) { cover.href = `${project.href}?lang=${locale}`; cover.setAttribute('aria-label', (locale === 'ru' ? 'Открыть кейс ' : 'Open case study: ') + project.name[locale]); }
+  const cover = document.createElement('div');
   cover.className = 'project-card__image';
   let media = cover;
   if (project.video) {
@@ -578,7 +577,13 @@ function projectCard(project) {
   const name = document.createElement('span'); name.textContent = project.name[locale];
   const type = document.createElement('span'); type.className = 'project-card__type'; type.textContent = project.type[locale];
   info.append(name, type);
-  const title = document.createElement(IS_PROJECTS_PAGE ? 'h2' : 'h3'); title.className = 'project-card__title'; title.textContent = project.title[locale];
+  const title = document.createElement(IS_PROJECTS_PAGE ? 'h2' : 'h3'); title.className = 'project-card__title';
+  if (project.href) {
+    // The title link is stretched over the whole card in CSS.
+    outer.classList.add('project-card--linked');
+    const link = document.createElement('a'); link.href = `${project.href}?lang=${locale}`;
+    link.textContent = project.title[locale]; title.append(link);
+  } else title.textContent = project.title[locale];
   const description = document.createElement('p'); description.className = 'project-card__description'; description.textContent = project.description[locale];
   meta.append(info, title, description);
   if (project.id === 'juicybet') {
@@ -594,10 +599,13 @@ function projectCard(project) {
 // Use the 960px file while the card covers up to 720 physical pixels.
 function previewSource(video) {
   const pixels = video.clientWidth * (window.devicePixelRatio || 1);
-  return video.dataset.srcCompact && pixels <= 720 ? video.dataset.srcCompact : video.dataset.src;
+  if (video.dataset.srcCompact && pixels <= 720) return video.dataset.srcCompact;
+  // Retina case heroes are wider than the 1920px file.
+  if (video.dataset.srcLarge && pixels > 1920) return video.dataset.srcLarge;
+  return video.dataset.src;
 }
 function setupProjectMedia() {
-  const videos = [...$('#project-grid').querySelectorAll('video[data-src]')];
+  const videos = [...document.querySelectorAll('video[data-src]')];
   if (!videos.length) { cleanupProjectMedia = () => {}; return; }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const states = videos.map(video => {
@@ -670,8 +678,8 @@ function layoutProjectGrid() {
   });
 }
 function renderProjects() {
-  if (IS_CASE_PAGE) return;
   cleanupProjectMedia();
+  if (IS_CASE_PAGE) { setupProjectMedia(); return; }
   const projects = IS_PROJECTS_PAGE ? ALL_PROJECTS : window.matchMedia('(max-width: 767px)').matches ? MOBILE_PROJECTS : PROJECTS;
   const cards = projects.map(projectCard);
   if (!IS_PROJECTS_PAGE) {

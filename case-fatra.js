@@ -1,7 +1,7 @@
 /** FATRA case study — bilingual copy. Loaded before script.js, which merges it into COPY. */
 window.CASE_COPY = {
   en: {
-    caseTitle: 'A complex financial product.\nA clear story.',
+    caseTitle: 'Making complex finance accessible.',
     caseSummary: 'A website redesign for an investment platform that opens up access to tokenized credit for small and medium-sized businesses in the Gulf states.',
     caseTocLabel: 'In this case study',
     caseRoleLabel: 'Role', caseRole: 'UX/UI design',
@@ -50,7 +50,7 @@ window.CASE_COPY = {
     caseContactText: 'I’m open to working on complex products,\ninterfaces and design systems.'
   },
   ru: {
-    caseTitle: 'Сложный финансовый продукт. Понятная история.',
+    caseTitle: 'Финансовая сложность простым языком.',
     caseSummary: 'Редизайн сайта инвестиционной платформы, которая открывает доступ к токенизированному кредитованию малого и среднего бизнеса в странах Персидского залива.',
     caseTocLabel: 'В этом кейсе',
     caseRoleLabel: 'Роль', caseRole: 'UX/UI-дизайн',

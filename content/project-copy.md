@@ -10,7 +10,7 @@ Coinask · Fintech / AI
 
 **Понятная картина криптопортфеля**
 
-Портфельная аналитика: состав активов, диверсификация, риски и неиспользуемый капитал.
+Состав, риски и диверсификация портфеля.
 
 ### EN
 
@@ -18,7 +18,7 @@ Coinask · Fintech / AI
 
 **A clearer picture of a crypto portfolio**
 
-Portfolio analytics covering asset allocation, diversification, risk and idle capital.
+Asset allocation, diversification and risk.
 
 ## Tribe
 
@@ -28,7 +28,7 @@ Tribe · Community / UI Concept
 
 **Новый взгляд на интерфейс сообществ**
 
-Концепт обновления ленты, навигации и брендинга сообществ в светлой и тёмной темах.
+Лента, навигация и брендинг сообществ.
 
 ### EN
 
@@ -36,7 +36,7 @@ Tribe · Community / UI Concept
 
 **Rethinking the community interface**
 
-A UI refresh concept for community feeds, navigation and branding in light and dark themes.
+Community feeds, navigation and branding.
 
 ## ICTools
 
@@ -46,7 +46,7 @@ ICTools · B2B / Production Tools
 
 **Задачи, версии и публикация в одном процессе**
 
-Инструменты для художников: подготовка сцен, проверка качества и передача ассетов команде.
+Подготовка, проверка и передача ассетов.
 
 ### EN
 
@@ -54,7 +54,7 @@ ICTools · B2B / Production Tools
 
 **Connecting tasks, versions and publishing**
 
-Tools for artists to prepare scenes, run quality checks and publish assets for their team.
+Scene prep, quality checks and publishing.
 
 ## QuivAR
 
@@ -64,7 +64,7 @@ QuivAR · Sports / Mobile App
 
 **Стрельба из лука с дополненной реальностью**
 
-Сканирование мишеней, анализ выстрелов и результаты тренировок в мобильном приложении.
+Сканер мишеней и анализ выстрелов.
 
 ### EN
 
@@ -72,7 +72,7 @@ QuivAR · Sports / Mobile App
 
 **Augmented reality for archery practice**
 
-A mobile app for target scanning, shot analysis and tracking practice results.
+Target scanning and shot analysis.
 
 ## ВПрогнозе
 
@@ -82,7 +82,7 @@ A mobile app for target scanning, shot analysis and tracking practice results.
 
 **Спортивные прогнозы и статистика авторов**
 
-Веб- и мобильные интерфейсы: лента прогнозов, профили и показатели авторов.
+Лента прогнозов, профили и показатели.
 
 ### EN
 
@@ -90,25 +90,25 @@ Vprognoze · Sports / Web & Mobile
 
 **Sports predictions and forecaster statistics**
 
-Web and mobile interfaces for prediction feeds, profiles and forecaster statistics.
+Prediction feeds, profiles and statistics.
 
 ## FATRA
 
 ### RU
 
-FATRA · Fintech / Web Design
+Fatra · Fintech / Web Design
 
-**Как объяснить сложную инвестиционную модель**
+**Финансовая сложность простым языком.**
 
-Сайт токенизированной кредитной платформы в GCC: модель финансирования бизнеса и информация для инвесторов.
+Новая структура и визуальный язык сайта.
 
 ### EN
 
-FATRA · Fintech / Web Design
+Fatra · Fintech / Web Design
 
-**Making a complex investment model easier to understand**
+**Making complex finance accessible.**
 
-A website for a tokenized SME credit platform in the GCC, explaining its model and investor offering.
+A new website structure and visual language.
 
 ## Element360
 
@@ -118,7 +118,7 @@ Element360 · Real Estate / Web Design
 
 **Недвижимость в контексте района**
 
-Сайт недвижимости в Дубае: объекты, инфраструктура и особенности района.
+Объекты и инфраструктура районов Дубая.
 
 ### EN
 
@@ -126,7 +126,7 @@ Element360 · Real Estate / Web Design
 
 **Property in its neighbourhood context**
 
-A Dubai real estate website presenting properties, local amenities and neighbourhood details.
+Dubai properties and local amenities.
 
 ## Карточка всех проектов
 

@@ -5,22 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#fcfcfc" />
   <meta name="description" content="A website redesign for an investment platform that opens up access to tokenized credit for small and medium-sized businesses in the Gulf states." />
-  <link rel="icon" href="data:," />
-  <title>FATRA — Maxim Sitov</title>
-  <script src="./theme.js?v=20261213-fatra-live"></script>
+  <link rel="icon" href="./favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <title>Fatra — Maxim Sitov</title>
+  <script src="./theme.js?v=20261214-vprognoze-2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./tokens.css?v=20261213-fatra-live" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-fatra-live" />
-  <script src="./case-fatra.js?v=20261213-fatra-live" defer></script>
-  <script src="./script.js?v=20261213-fatra-live" defer></script>
+  <link rel="stylesheet" href="./tokens.css?v=20261214-vprognoze-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261214-vprognoze-2" />
+  <script src="./case-fatra.js?v=20261214-vprognoze-2" defer></script>
+  <script src="./script.js?v=20261214-vprognoze-2" defer></script>
 </head>
-<body data-page="case" data-case="FATRA">
+<body data-page="case" data-case="Fatra">
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
   <div class="site">
-    <header class="site-header" id="top">
+    <header class="site-header site-header--home-link" id="top">
       <div class="site-header__social" id="social-links" aria-label="Social links"></div>
+      <a class="site-header__home" href="./index.html#work" data-home-section="work" data-i18n="navHome">Home</a>
       <a class="mobile-logo" href="mailto:sitov.maxim@gmail.com">sitov.maxim@gmail.com</a>
       <div class="theme-switch theme-switch--mobile-menu" role="group" aria-label="Color theme">
         <button type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false"><img src="./assets/figma/moon.svg" width="20" height="20" alt="" /></button>
@@ -60,16 +65,17 @@
       <div class="case__grid">
         <header class="case-intro">
           <div class="case-text case-intro__text">
-            <p class="case-intro__name">FATRA</p>
-            <h1 class="case-title" data-i18n="caseTitle">A complex financial product.<br />A clear story.</h1>
+            <p class="case-intro__name">Fatra</p>
+            <h1 class="case-title" data-i18n="caseTitle">Making complex finance accessible.</h1>
             <p class="case-intro__summary" data-i18n="caseSummary">A website redesign for an investment platform that opens up access to tokenized credit for small and medium-sized businesses in the Gulf states.</p>
             <dl class="case-facts">
               <div><dt data-i18n="caseRoleLabel">Role</dt><dd data-i18n="caseRole">UX/UI design</dd></div>
               <div><dt data-i18n="caseScopeLabel">Scope</dt><dd data-i18n="caseScope">Site structure · Visual concept · Responsive design</dd></div>
             </dl>
           </div>
-          <div class="case-visual" style="--case-radius: 14px">
-            <img src="./assets/cases/fatra/cover-2448.webp" width="2448" height="1689" alt="Fatra home page: the headline “The first tokenized SME credit platform in the GCC” over white curved architecture" data-i18n-alt="caseCoverAlt" srcset="./assets/cases/fatra/cover-1224.webp 1224w, ./assets/cases/fatra/cover-2448.webp 2448w" sizes="(min-width: 1800px) 1224px, (min-width: 1101px) calc(100vw - 320px), calc(100vw - 48px)" fetchpriority="high" decoding="async" />
+          <div class="case-visual project-card__media" style="--case-radius: 14px" role="group" aria-label="Fatra home page: the headline “The first tokenized SME credit platform in the GCC” over white curved architecture" data-i18n-label="caseCoverAlt">
+            <video data-project="fatra" data-src="./assets/projects/videos/fatra-preview-v3-1920.mp4" data-src-compact="./assets/projects/videos/fatra-preview-v3-960.mp4" data-src-large="./assets/cases/fatra/cover-2448.mp4" poster="./assets/projects/posters/fatra-v3.jpg" width="1920" height="1264" preload="none" autoplay loop muted playsinline aria-hidden="true"></video>
+            <button class="project-video-toggle" type="button">Play</button>
           </div>
         </header>
 

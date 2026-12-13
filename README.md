@@ -6,6 +6,14 @@
 
 The preview video was re-rendered from the motion source in two sizes: `fatra-preview-v3-960.mp4` and `fatra-preview-v3-1920.mp4`. `previewSource` in `script.js` picks one by the card's physical pixel width. The notes below on `fatra-preview-v2.mp4` are historical.
 
+The case hero plays the same video; on Retina desktops it uses `assets/cases/fatra/cover-2448.mp4`, rendered from the same motion source.
+
+Every case page must have the centered home link: `site-header--home-link` on the header and an `a.site-header__home` with `data-home-section="work"` and `data-i18n="navHome"`, as in `fatra.html` and `projects.html`.
+
+## Pinned header, cards and favicon — 14 December 2026
+
+The header is sticky on every page, in the page background color and without a shadow: 80px on desktop, 72px on phones. Anchors use `scroll-padding-top` to clear it. A card whose project has an `href` is clickable as a whole. FATRA and Tribe swapped places; ICTools and Vprognoze have new covers. Descriptions are one line. The favicon set and `site.webmanifest` are in the root. These changes are on `feature/homepage-redesign` and need the user's approval before going to `main`, which publishes the site.
+
 ## FATRA preview update — 13 December 2026 (historical)
 
 Current local FATRA uses `fatra-preview-v2.mp4`, 1920 × 1264, 36.8 seconds, copied without re-encoding. Its card now matches the exact 120:79 video ratio. The user approved synchronizing this replacement to GitHub. Netlify publication remains stopped. Earlier 4:3/original-file notes below are historical.
